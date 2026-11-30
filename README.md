@@ -36,7 +36,12 @@ Encore, including its usual mod switching and conflict handling.
 
 Game icons and custom images are supported, with a fallback for missing images.
 Buttons become unavailable when Encore or their registered commands are unavailable.
-The bar fills left to right using its configured width and adds rows as needed.
+Fill settings match Favourite Plugins: choose Left -> Right, Right -> Left,
+Top -> Bottom or Bottom -> Top. Horizontal directions keep the configured width
+and add rows; vertical directions keep the configured height and add columns.
+Use **Add rows bottom to top** or **Add columns right to left** to reverse wrapping.
+These settings are saved per bar and included in exports. Existing Encore bars
+keep left-to-right fill with normal wrapping.
 Encore Presets takes precedence over Favourite Plugins if both are enabled on one
 bar. Disable it to return to saved hotbar actions. This option provides mouse
 buttons; per-slot keybinds and drag/drop assignments are not supported in this mode.

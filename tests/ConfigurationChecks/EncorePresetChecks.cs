@@ -49,10 +49,26 @@ internal static class EncorePresetChecks {
             catch (JsonException) { }
         }
         var options = new JsonSerializerOptions { IncludeFields = true };
+        var legacyFeature = JsonSerializer.Deserialize<EncorePresets>("""{"Enabled":true,"FavouritesOnly":true,"FolderId":"child"}""", options)!;
+        Check(legacyFeature.Direction == PluginFillDirection.LeftToRight && !legacyFeature.ReverseWrap && legacyFeature.FavouritesOnly && legacyFeature.FolderId == "child",
+            "existing Encore bars retain left-to-right fill and saved filters");
         var bar = new HotbarConfig();
         bar.ExtraFeatures.Add(new EncorePresets { Enabled = true, FavouritesOnly = true, FolderId = "child", IncludeSubfolders = false });
         var restored = JsonSerializer.Deserialize<HotbarConfig>(JsonSerializer.Serialize(bar, options), options)!;
         Check(restored.ExtraFeatures.Single() is EncorePresets { Enabled: true, FavouritesOnly: true, FolderId: "child", IncludeSubfolders: false }, "Encore feature filters survive hotbar export/import");
+        foreach (var direction in Enum.GetValues<PluginFillDirection>()) {
+            foreach (var reverseWrap in new[] { false, true }) {
+                var feature = (EncorePresets)bar.ExtraFeatures.Single();
+                feature.Direction = direction;
+                feature.ReverseWrap = reverseWrap;
+                var roundTrip = JsonSerializer.Deserialize<HotbarConfig>(JsonSerializer.Serialize(bar, options), options)!;
+                var savedFeature = (EncorePresets)roundTrip.ExtraFeatures.Single();
+                Check(savedFeature.Direction == direction && savedFeature.ReverseWrap == reverseWrap &&
+                    savedFeature is { FavouritesOnly: true, FolderId: "child", IncludeSubfolders: false },
+                    "all Encore fill/wrap settings and filters survive export/import");
+            }
+        }
+        Console.WriteLine("PASS: Encore fill settings preserve legacy defaults and all eight direction/wrap combinations survive export/import");
         Console.WriteLine("PASS: Encore metadata, filters, command dispatch, malformed configuration, feature persistence and missing optional plugin");
     }
 

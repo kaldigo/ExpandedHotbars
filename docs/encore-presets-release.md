@@ -1,6 +1,9 @@
-Adds the optional Encore Presets hotbar feature, with game/custom preset icons,
-favourites-only filtering, folder selection and optional subfolders. Left-click
-runs the preset's registered Encore command. Presets refresh after saving in Encore.
+Adds the same fill settings as Favourite Plugins to Encore preset bars: Left ->
+Right, Right -> Left, Top -> Bottom and Bottom -> Top, plus reverse wrapping via
+Add rows bottom to top / Add columns right to left. Horizontal directions keep
+the configured width; vertical directions keep the configured height. Settings
+persist per bar and through export/import. Existing Encore bars keep their
+left-to-right layout and filters.
 
 Enable it under a bar's Extras tab, then use Configure to choose filters. Presets
 need enabled custom commands in Encore. Encore is optional; other hotbar features
