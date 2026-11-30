@@ -25,6 +25,27 @@ layouts from upstream. The original configuration is preserved.
 The initial fork release is a development preview. In-game acceptance checks for
 auto-close remain pending.
 
+### Encore preset bars
+
+In a bar's **Extras** tab, add **Encore Presets** and enable it. Configure
+**Favourites only**, a specific **Folder**, and whether to **Include subfolders**.
+Favourites, icons and preset order come from Encore's saved configuration. Save
+changes in Encore; the bar checks for updates once per second. Presets need an
+enabled custom chat command in Encore. Left-click runs that command through
+Encore, including its usual mod switching and conflict handling.
+
+Game icons and custom images are supported, with a fallback for missing images.
+Buttons become unavailable when Encore or their registered commands are unavailable.
+The bar fills left to right using its configured width and adds rows as needed.
+Encore Presets takes precedence over Favourite Plugins if both are enabled on one
+bar. Disable it to return to saved hotbar actions. This option provides mouse
+buttons; per-slot keybinds and drag/drop assignments are not supported in this mode.
+No Encore settings are changed. Native icon layout, clicks, filter changes and
+coexistence with Encore still need in-game acceptance testing.
+Encore is optional: normal hotbars and other features work without it. If an
+Encore bar is enabled without Encore, it has no usable preset buttons; disable
+the Encore Presets option to restore that bar's saved actions.
+
 ### Local setup
 
 Install the .NET 10 SDK and Dalamud API 15 development references. The normal

@@ -48,6 +48,7 @@ static void RunChecks() {
     var ordinary = new HotbarConfig();
     Check(!ordinary.TryCloseAfterUse() && ordinary.IsEnabled, "New bars default to leaving actions open");
     PluginBarChecks.Run();
+    EncorePresetChecks.Run();
     HotbarAnchorChecks.Run();
 }
 
