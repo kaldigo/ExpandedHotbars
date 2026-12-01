@@ -157,6 +157,21 @@ The generated original and generation prompt are in `assets/icons/`; the 512x512
 plugin export is `ExpandedHotbars/images/icon.png` and is copied into build output.
 The plugin manifest points to this icon in the fork's published source.
 
+### Hotbar visibility commands
+
+- `/exhotbar hideall` disables every ExpandedHotbars Plus bar.
+- `/exhotbar showonly <hotbar name>` enables the named bar and disables all others.
+- `/exhotbar toggleonly <hotbar name>` disables all other bars and toggles the
+  named bar. If it was open, all bars end up closed; if it was closed, only it opens.
+  For example, `/exhotbar showonly Dance Menu`. Names are case-insensitive;
+  spaces in a name do not require quotation marks. If names are duplicated, the
+  first matching bar is kept. A missing or unknown name leaves all bars unchanged.
+- `/exhotbar show <hotbar name>` and `/exhotbar toggle <hotbar name>` reopen bars.
+
+`/expandedhotbars` supports the same arguments. These commands can be used in
+macros, save the Enabled settings, and affect only this plugin's bars. Existing
+show conditions still apply to the bar opened by `showonly` or `toggleonly`.
+
 ### Close after use
 
 Each hotbar's Config tab has a **Close After Use** checkbox, off by default.

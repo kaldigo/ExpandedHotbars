@@ -50,6 +50,7 @@ static void RunChecks() {
     PluginBarChecks.Run();
     EncorePresetChecks.Run();
     HotbarAnchorChecks.Run();
+    HotbarVisibilityChecks.Run();
 }
 
 static void Check(bool condition, string description) {
