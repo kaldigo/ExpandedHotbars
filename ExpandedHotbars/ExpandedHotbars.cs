@@ -52,13 +52,13 @@ public sealed class ExpandedHotbars : IAsyncDalamudPlugin {
         ICommandManager.Get().AddHandler("/expandedhotbars", new CommandInfo(OnCommand) {
             AllowedInMacros = true,
             ShowInHelp = true,
-            HelpMessage = "Show/Hide/Toggle hotbars or the config window",
+            HelpMessage = "Show/Hide/Toggle hotbars; hideall; showonly/toggleonly <hotbar name>; no arguments opens config",
         });
 
         ICommandManager.Get().AddHandler("/exhotbar", new CommandInfo(OnCommand) {
             AllowedInMacros = true,
             ShowInHelp = true,
-            HelpMessage = "Show/Hide/Toggle hotbars or the config window",
+            HelpMessage = "Show/Hide/Toggle hotbars; hideall; showonly/toggleonly <hotbar name>; no arguments opens config",
         });
 
         ICommandManager.Get().AddHandler("/exhotbars", new CommandInfo(OnCommand) {
@@ -95,6 +95,34 @@ public sealed class ExpandedHotbars : IAsyncDalamudPlugin {
 
     private static void OnCommand(string command, string arguments) {
         if (command is not ("/expandedhotbars" or "/exhotbar" or "/exhotbars")) return;
+
+        var parts = arguments.Trim().Split(' ', 2, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        if (parts.Length > 0 && parts[0].Equals("hideall", StringComparison.OrdinalIgnoreCase)) {
+            if (parts.Length != 1) {
+                IChatGui.Get().PrintError("Usage: /exhotbar hideall", "ExpandedHotbars");
+                return;
+            }
+            HotbarVisibilityCommands.HideAll(System.Config.Hotbars);
+            System.Config.Save();
+            return;
+        }
+
+        if (parts.Length > 0 && (parts[0].Equals("showonly", StringComparison.OrdinalIgnoreCase)
+            || parts[0].Equals("toggleonly", StringComparison.OrdinalIgnoreCase))) {
+            if (parts.Length != 2) {
+                IChatGui.Get().PrintError($"Usage: /exhotbar {parts[0].ToLowerInvariant()} <hotbar name>", "ExpandedHotbars");
+                return;
+            }
+            var found = parts[0].Equals("showonly", StringComparison.OrdinalIgnoreCase)
+                ? HotbarVisibilityCommands.ShowOnly(System.Config.Hotbars, parts[1])
+                : HotbarVisibilityCommands.ToggleOnly(System.Config.Hotbars, parts[1]);
+            if (!found) {
+                IChatGui.Get().PrintError($"Unable to find {parts[1]} in config file. No hotbars were changed.", "ExpandedHotbars");
+                return;
+            }
+            System.Config.Save();
+            return;
+        }
 
         switch (arguments.Split(' ', 2)) {
             case null or [] or [ "" ] or [ "", "" ]:
