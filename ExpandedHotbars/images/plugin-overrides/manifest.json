@@ -186,6 +186,14 @@
       "Sha256": "3483055d22148284bc65627d7f2e498efa0fb549071610ec12b43d48bf468586"
     },
     {
+      "InternalName": "CopeSeetheMeld",
+      "File": "CopeSeetheMeld.png",
+      "SourceRepository": "https://github.com/xanunderscore/CopeSeetheMeld",
+      "ReferenceIcon": null,
+      "Method": "Original AI-generated materia gem and equipment socket emblem; no published source icon supplied; Puni.sh orange/coral on brown",
+      "Sha256": "fecfecdf92eac8d275d80a5045ef56b1f82f354fdfa3bf869d5d5545275151f1"
+    },
+    {
       "InternalName": "CurrencySpender",
       "File": "CurrencySpender.png",
       "SourceRepository": "https://github.com/Blackcatz1911/CurrencySpender.git",
