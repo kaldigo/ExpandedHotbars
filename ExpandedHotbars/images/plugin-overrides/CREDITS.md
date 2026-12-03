@@ -128,3 +128,35 @@ Generated with the built-in image tool from current published icons. Aetherform 
 | ZodiacBuddy Reborn | [Published artwork/source](https://github.com/FFXIV-CombatReborn/RebornAssets) | [Original icon](https://raw.githubusercontent.com/FFXIV-CombatReborn/RebornAssets/main/IconAssets/ZBR_Icon.png) | See published artwork repository; no license returned by repository metadata |
 | Zodiac Helper | [Published artwork/source](https://github.com/Kyuuso/dalamud-plugins) | [Original icon](https://raw.githubusercontent.com/Kyuuso/dalamud-plugins/main/plugins/ZodiacHelper/images/icon.png) | See published artwork repository; no license returned by repository metadata |
 | Glamourer | [Published artwork/source](https://github.com/Ottermandias/Glamourer) | [Original icon](https://raw.githubusercontent.com/Ottermandias/Glamourer/master/images/icon.png) | Apache-2.0 (text retained) |
+
+## 3 December 2026 additions
+
+These 25 hotbar renderings use the built-in image generator. All use their published installer icons as subject references except Simple Heels, whose repository and feed supply no icon; its heel/height emblem is original generated artwork. Grindless icons share ivory on plum with Auto Keybound Brawler; Knightmore's knight and map icons share pink on dark rose; Brio and Stagehand share the quiet pose-gizmo field. XIV Sync Manager uses Kaldigo cyan/magenta on indigo. Other source palettes remain recognizable, with backgrounds simplified for hotbar clarity. Pet Nicknames replaces the specific sample name with an unlabelled nameplate.
+
+| Plugin | Published source | Reference artwork | Source license |
+| --- | --- | --- | --- |
+| ActionTimelineReplacement | [Published source](https://github.com/papapachin/ActionTimelineReplacement/tree/Global) | [Original icon](https://raw.githubusercontent.com/papapachin/ActionTimelineReplacement/Global/actiontimeline.png) | MIT (text retained) |
+| Auto Daily Tribes | [Published source](https://github.com/XeldarAlz/FFXIV-AutoDailyTribes) | [Original icon](https://grindless.pages.dev/icons/AutoDailyTribes.png) | See original source |
+| Auto FATE Grind | [Published source](https://github.com/XeldarAlz/FFXIV-AutoFATEGrind) | [Original icon](https://grindless.pages.dev/icons/AutoFateGrind.png) | See original source |
+| Auto Hunt Grinder | [Published source](https://github.com/XeldarAlz/FFXIV-AutoHuntGrinder) | [Original icon](https://grindless.pages.dev/icons/AutoHuntGrinder.png) | See original source |
+| Auto Shopper | [Published source](https://github.com/XeldarAlz/FFXIV-AutoShopper) | [Original icon](https://grindless.pages.dev/icons/AutoShopper.png) | See original source |
+| Brio | [Published source](https://github.com/Etheirys/Brio) | [Original icon](https://raw.githubusercontent.com/Etheirys/Brio/main/Resources/Images/BrioIcon.png) | GPL-3.0 (text retained) |
+| Encore | [Published source](https://github.com/IcarusXIV/Encore) | [Original icon](https://raw.githubusercontent.com/IcarusXIV/Encore/master/Encore/Assets/Icon.png) | See original source |
+| FPS Plugin | [Published source](https://github.com/Caraxi/FPSPlugin) | [Original icon](https://raw.githubusercontent.com/goatcorp/DalamudPluginsD17/main/stable/FPSPlugin/images/icon.png) | See original source |
+| Heliosphere | [Published source](https://heliosphere.app/) | [Original icon](https://repo.heliosphere.app/icon.png) | See original source |
+| Honorific | [Published source](https://github.com/Caraxi/Honorific) | [Original icon](https://raw.githubusercontent.com/goatcorp/DalamudPluginsD17/main/stable/Honorific/images/icon.png) | See original source |
+| Hunt Helper | [Published source](https://github.com/img02/HuntHelper) | [Original icon](https://raw.githubusercontent.com/img02/HuntHelper/main/Images/icon.png) | MIT (text retained) |
+| Intoner | [Published source](https://github.com/Abelfreyja/Intoner) | [Original icon](https://raw.githubusercontent.com/Abelfreyja/Intoner/main/Intoner/images/intoner.png) | AGPL-3.0 (text retained) |
+| Knightshopper | [Published source](https://github.com/Knightmore/Knightshopper) | [Original icon](https://puni.sh/api/plugins/icon/173) | See original source |
+| Lightless Sync | [Published source](https://git.lightless-sync.org/Lightless-Sync/LightlessClient) | [Original icon](https://git.lightless-sync.org/Lightless-Sync/LightlessSync/raw/branch/main/LightlessSync/icon.png) | See original source |
+| MappingTheRealm | [Published source](https://github.com/Knightmore/MappingTheRealm) | [Original icon](https://puni.sh/api/plugins/icon/189) | See original source |
+| PlayerSync | [Published source](https://playersync.io/download/plugin/repo.json) | [Original icon](https://maresempiterne.io/download/plugin/icon.png) | See original source |
+| Moodles | [Published source](https://github.com/kawaii/Moodles) | [Original icon](https://raw.githubusercontent.com/kawaii/Moodles/main/images/icon.png) | BSD-3-Clause (text retained) |
+| Namingway | [Published source](https://github.com/MKhayle/NamingWay/) | [Original icon](https://raw.githubusercontent.com/goatcorp/DalamudPluginsD17/main/stable/Namingway/images/icon.png) | AGPL-3.0 (text retained) |
+| Pet Nicknames | [Published source](https://github.com/Glyceri/FFXIVPetRenamer) | [Original icon](https://github.com/Glyceri/FFXIVPetRenamer/raw/main/icon.png) | See original source |
+| Proteus | [Published source](https://github.com/solona-m/proteus) | [Original icon](https://dl.solona.info/icon.png) | See source license (text retained) |
+| Pulsar | [Published source](https://github.com/Drovolon/Pulsar) | [Original icon](https://raw.githubusercontent.com/Drovolon/Pulsar/main/Pulsar/images/icon.png) | AGPL-3.0 (text retained) |
+| Simple Heels | [Published source](https://github.com/Caraxi/SimpleHeels) | Original generated artwork; no source icon supplied | See original source |
+| Snowcloak | [Published source](https://github.com/Eauldane/SnowcloakClient) | [Original icon](https://raw.githubusercontent.com/Eauldane/SnowcloakClient/refs/heads/main/Snowcloak/images/logo.png) | AGPL-3.0 (text retained) |
+| Stagehand | [Published source](https://github.com/universalconquistador/Stagehand) | [Original icon](https://github.com/universalconquistador/Stagehand/releases/latest/download/icon.png) | AGPL-3.0 (text retained) |
+| XIV Sync Manager (Honse testing fork) | [Published source](https://github.com/kaldigo/xiv-sync-manager) | [Original icon](https://raw.githubusercontent.com/kaldigo/xiv-sync-manager/testing/assets/icon.png) | AGPL-3.0 (text retained) |
