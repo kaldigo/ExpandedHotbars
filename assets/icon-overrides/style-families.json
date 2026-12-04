@@ -16,7 +16,8 @@
         "RotationSolver",
         "Steward",
         "Stylist",
-        "WrathCombo"
+        "WrathCombo",
+        "XivSyncManager"
       ]
     },
     {
@@ -29,6 +30,7 @@
         "AutoHook",
         "Automaton",
         "Avarice",
+        "CopeSeetheMeld",
         "LazyLoot",
         "Marketbuddy",
         "Palantir",
@@ -133,7 +135,8 @@
       "Background": "#21434A",
       "Reference": "MiniMappingway",
       "Icons": [
-        "MiniMappingway"
+        "MiniMappingway",
+        "Namingway"
       ]
     },
     {
@@ -177,11 +180,15 @@
       ]
     },
     {
-      "StyleFamily": "Ivory keyboard utility",
+      "StyleFamily": "Grindless ivory utility",
       "Background": "#332A45",
       "Reference": "AutoKeyboundBrawler",
       "Icons": [
-        "AutoKeyboundBrawler"
+        "AutoDailyTribes",
+        "AutoFateGrind",
+        "AutoHuntGrinder",
+        "AutoKeyboundBrawler",
+        "AutoShopper"
       ]
     },
     {
@@ -259,6 +266,144 @@
         "MandervilleHelper",
         "PhantomHelper",
         "ZodiacHelper"
+      ]
+    },
+    {
+      "StyleFamily": "Action arrows utility",
+      "Background": "#303035",
+      "Reference": "ActionTimelineReplacement",
+      "Icons": [
+        "ActionTimelineReplacement"
+      ]
+    },
+    {
+      "StyleFamily": "Pose gizmo utility",
+      "Background": "#26303A",
+      "Reference": "Brio",
+      "Icons": [
+        "Brio",
+        "Stagehand"
+      ]
+    },
+    {
+      "StyleFamily": "Encore audio utility",
+      "Background": "#2B2940",
+      "Reference": "Encore",
+      "Icons": [
+        "Encore"
+      ]
+    },
+    {
+      "StyleFamily": "FPS lettering utility",
+      "Background": "#302A3B",
+      "Reference": "FPSPlugin",
+      "Icons": [
+        "FPSPlugin"
+      ]
+    },
+    {
+      "StyleFamily": "Heliosphere fox utility",
+      "Background": "#3B3320",
+      "Reference": "heliosphere-plugin",
+      "Icons": [
+        "heliosphere-plugin"
+      ]
+    },
+    {
+      "StyleFamily": "Honorific shield utility",
+      "Background": "#2D2342",
+      "Reference": "Honorific",
+      "Icons": [
+        "Honorific"
+      ]
+    },
+    {
+      "StyleFamily": "Hunt radar utility",
+      "Background": "#223747",
+      "Reference": "HuntHelper",
+      "Icons": [
+        "HuntHelper"
+      ]
+    },
+    {
+      "StyleFamily": "Intoner lily utility",
+      "Background": "#403140",
+      "Reference": "Intoner",
+      "Icons": [
+        "Intoner"
+      ]
+    },
+    {
+      "StyleFamily": "Knightmore pink utility",
+      "Background": "#382432",
+      "Reference": "Knightshopper",
+      "Icons": [
+        "Knightshopper",
+        "MappingTheRealm"
+      ]
+    },
+    {
+      "StyleFamily": "Lightless iris utility",
+      "Background": "#242A30",
+      "Reference": "LightlessSync",
+      "Icons": [
+        "LightlessSync"
+      ]
+    },
+    {
+      "StyleFamily": "PlayerSync blue utility",
+      "Background": "#24323C",
+      "Reference": "MareSempiterne",
+      "Icons": [
+        "MareSempiterne"
+      ]
+    },
+    {
+      "StyleFamily": "Moodles split-heart utility",
+      "Background": "#24323C",
+      "Reference": "Moodles",
+      "Icons": [
+        "Moodles"
+      ]
+    },
+    {
+      "StyleFamily": "Pet nickname utility",
+      "Background": "#2C3045",
+      "Reference": "PetRenamer",
+      "Icons": [
+        "PetRenamer"
+      ]
+    },
+    {
+      "StyleFamily": "Proteus folded ribbons utility",
+      "Background": "#3B2523",
+      "Reference": "Proteus",
+      "Icons": [
+        "Proteus"
+      ]
+    },
+    {
+      "StyleFamily": "Pulsar waveform utility",
+      "Background": "#24243E",
+      "Reference": "Pulsar",
+      "Icons": [
+        "Pulsar"
+      ]
+    },
+    {
+      "StyleFamily": "Simple Heels utility",
+      "Background": "#34313E",
+      "Reference": "SimpleHeels",
+      "Icons": [
+        "SimpleHeels"
+      ]
+    },
+    {
+      "StyleFamily": "Snowcloak snowflake utility",
+      "Background": "#242A30",
+      "Reference": "Snowcloak",
+      "Icons": [
+        "Snowcloak"
       ]
     }
   ]

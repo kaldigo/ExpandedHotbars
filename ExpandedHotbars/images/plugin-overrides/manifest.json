@@ -10,6 +10,14 @@
       "Sha256": "effb3ca029f02e4f077d9124d5b5b110d2584830bd67170931a30bf53113c601"
     },
     {
+      "InternalName": "ActionTimelineReplacement",
+      "File": "ActionTimelineReplacement.png",
+      "SourceRepository": "https://github.com/papapachin/ActionTimelineReplacement/tree/Global",
+      "ReferenceIcon": "https://raw.githubusercontent.com/papapachin/ActionTimelineReplacement/Global/actiontimeline.png",
+      "Method": "AI utility-style interpretation of current published artwork; Action arrows utility on #303035",
+      "Sha256": "a5134388604f289472251495129064f83385c43863990db5cc09e47085b4732e"
+    },
+    {
       "InternalName": "Aetherform",
       "File": "Aetherform.png",
       "SourceRepository": "https://github.com/kaldigo/FFXIVAetherform",
@@ -66,6 +74,14 @@
       "Sha256": "33a948e38829fd0f76219a4366b30b6b5552f34c3ea6ac0c470437c8a4d4bb88"
     },
     {
+      "InternalName": "AutoDailyTribes",
+      "File": "AutoDailyTribes.png",
+      "SourceRepository": "https://github.com/XeldarAlz/FFXIV-AutoDailyTribes",
+      "ReferenceIcon": "https://grindless.pages.dev/icons/AutoDailyTribes.png",
+      "Method": "AI utility-style interpretation of current published artwork; Grindless ivory utility on #332A45",
+      "Sha256": "11185a5c9fd4899f28c2292f023576632a066f5c3e7792db8f378d3a414d0a19"
+    },
+    {
       "InternalName": "AutoDuty",
       "File": "AutoDuty.png",
       "SourceRepository": "https://github.com/erdelf/AutoDuty",
@@ -74,12 +90,28 @@
       "Sha256": "902b123e8838b4a6377623d5f9cc060b37784b40df2dd913d7c1b77b029a75aa"
     },
     {
+      "InternalName": "AutoFateGrind",
+      "File": "AutoFateGrind.png",
+      "SourceRepository": "https://github.com/XeldarAlz/FFXIV-AutoFATEGrind",
+      "ReferenceIcon": "https://grindless.pages.dev/icons/AutoFateGrind.png",
+      "Method": "AI utility-style interpretation of current published artwork; Grindless ivory utility on #332A45",
+      "Sha256": "5df76e9325a37f950bad6cd41dd00ad9bb505f1fa073c67c77f5fb160184d8e0"
+    },
+    {
       "InternalName": "AutoHook",
       "File": "AutoHook.png",
       "SourceRepository": "https://github.com/PunishXIV/AutoHook",
       "ReferenceIcon": "https://raw.githubusercontent.com/PunishXIV/AutoHook/HEAD/AutoHook/Assets/icon.png",
       "Method": "AI utility-style fishing emblem recoloured throughout to the Puni.sh orange/coral palette on the shared brown field",
       "Sha256": "d381101c707cdb1ffaa95c5c1fe0e7ca9462e375a899905b57961a29263f91b8"
+    },
+    {
+      "InternalName": "AutoHuntGrinder",
+      "File": "AutoHuntGrinder.png",
+      "SourceRepository": "https://github.com/XeldarAlz/FFXIV-AutoHuntGrinder",
+      "ReferenceIcon": "https://grindless.pages.dev/icons/AutoHuntGrinder.png",
+      "Method": "AI utility-style interpretation of current published artwork; Grindless ivory utility on #332A45",
+      "Sha256": "38598db88de32c7b9641f6943bf9c090ce0308c82baae800f39c069328798b7b"
     },
     {
       "InternalName": "AutoKeyboundBrawler",
@@ -104,6 +136,14 @@
       "ReferenceIcon": "https://raw.githubusercontent.com/kaldigo/AutoRetainer/master/assets/icon.png",
       "Method": "AI utility-style rendering of the recoloured Kaldigo fork bell, on the shared Kaldigo indigo field",
       "Sha256": "8caba872e51c46f3ad1ecbd9bae642879cfcbf3eecbcc06b413780dd312ddd5a"
+    },
+    {
+      "InternalName": "AutoShopper",
+      "File": "AutoShopper.png",
+      "SourceRepository": "https://github.com/XeldarAlz/FFXIV-AutoShopper",
+      "ReferenceIcon": "https://grindless.pages.dev/icons/AutoShopper.png",
+      "Method": "AI utility-style interpretation of current published artwork; Grindless ivory utility on #332A45",
+      "Sha256": "6cd97a1361b88851459ef58eb57f6e207b05eaf329caf4c2dd13a7da491b3979"
     },
     {
       "InternalName": "AutoSightseeingLog",
@@ -138,6 +178,22 @@
       "Sha256": "9e331fb3fefb888086fc004682ef7d6af71951d558787843fbf719c0abd5343c"
     },
     {
+      "InternalName": "Brio",
+      "File": "Brio.png",
+      "SourceRepository": "https://github.com/Etheirys/Brio",
+      "ReferenceIcon": "https://raw.githubusercontent.com/Etheirys/Brio/main/Resources/Images/BrioIcon.png",
+      "Method": "AI utility-style interpretation of current published artwork; Pose gizmo utility on #26303A",
+      "Sha256": "3483055d22148284bc65627d7f2e498efa0fb549071610ec12b43d48bf468586"
+    },
+    {
+      "InternalName": "CopeSeetheMeld",
+      "File": "CopeSeetheMeld.png",
+      "SourceRepository": "https://github.com/xanunderscore/CopeSeetheMeld",
+      "ReferenceIcon": null,
+      "Method": "Original AI-generated materia gem and equipment socket emblem; no published source icon supplied; Puni.sh orange/coral on brown",
+      "Sha256": "fecfecdf92eac8d275d80a5045ef56b1f82f354fdfa3bf869d5d5545275151f1"
+    },
+    {
       "InternalName": "CurrencySpender",
       "File": "CurrencySpender.png",
       "SourceRepository": "https://github.com/Blackcatz1911/CurrencySpender.git",
@@ -170,6 +226,14 @@
       "Sha256": "407bf76054ee507cbdffa3171e5d7a50425cf12ff9da47e5fc1a97ec17a79f94"
     },
     {
+      "InternalName": "Encore",
+      "File": "Encore.png",
+      "SourceRepository": "https://github.com/IcarusXIV/Encore",
+      "ReferenceIcon": "https://raw.githubusercontent.com/IcarusXIV/Encore/master/Encore/Assets/Icon.png",
+      "Method": "AI utility-style interpretation of current published artwork; Encore audio utility on #2B2940",
+      "Sha256": "5f20d736773a5294821feefd1001f3cbaac687004f193dc780b5be5733c2d2c0"
+    },
+    {
       "InternalName": "ExpandedHotbarsPlus",
       "File": "ExpandedHotbarsPlus.png",
       "SourceRepository": "https://github.com/kaldigo/ExpandedHotbars",
@@ -192,6 +256,14 @@
       "ReferenceIcon": "https://raw.githubusercontent.com/goatcorp/DalamudPluginsD17/main/stable/FauxHollowsSolver/images/icon.png",
       "Method": "AI utility-style interpretation of the existing plugin icon with a quiet background shared by artwork family",
       "Sha256": "1218039415992ac1e58702a5e107ec8f9485dc8f96eb66594f748f5b0c29eb81"
+    },
+    {
+      "InternalName": "FPSPlugin",
+      "File": "FPSPlugin.png",
+      "SourceRepository": "https://github.com/Caraxi/FPSPlugin",
+      "ReferenceIcon": "https://raw.githubusercontent.com/goatcorp/DalamudPluginsD17/main/stable/FPSPlugin/images/icon.png",
+      "Method": "AI utility-style interpretation of current published artwork; FPS lettering utility on #302A3B",
+      "Sha256": "e91ad0e474c3c97012c9e65e70af4bc3e40ae408b4e115441d3046a1223d9a76"
     },
     {
       "InternalName": "GatherBuddyReborn",
@@ -234,6 +306,22 @@
       "Sha256": "7de09815361a8a51c77b5a020e61dbb3d4e397dee084b5fde5cfb78dcdbdd17f"
     },
     {
+      "InternalName": "heliosphere-plugin",
+      "File": "heliosphere-plugin.png",
+      "SourceRepository": "https://heliosphere.app/",
+      "ReferenceIcon": "https://repo.heliosphere.app/icon.png",
+      "Method": "AI utility-style interpretation of current published artwork; Heliosphere fox utility on #3B3320",
+      "Sha256": "7f8b45626a2822222f4dd8a4ff306c60c406c0aa3a3a856c4c817c29265dfa5c"
+    },
+    {
+      "InternalName": "Honorific",
+      "File": "Honorific.png",
+      "SourceRepository": "https://github.com/Caraxi/Honorific",
+      "ReferenceIcon": "https://raw.githubusercontent.com/goatcorp/DalamudPluginsD17/main/stable/Honorific/images/icon.png",
+      "Method": "AI utility-style interpretation of current published artwork; Honorific shield utility on #2D2342",
+      "Sha256": "7c9e00524b894ec8eb1c1c2287823e82667f3f0df368db45df32cc5c2528fff0"
+    },
+    {
       "InternalName": "HonseFarm.Client",
       "File": "HonseFarm.Client.png",
       "SourceRepository": "https://git.honse.farm/astraea/honse-farm",
@@ -248,6 +336,14 @@
       "ReferenceIcon": "https://raw.githubusercontent.com/goatcorp/PluginDistD17/main/testing-live/HUDManager/images/icon.png",
       "Method": "AI style transfer from original plugin icon, using native FFXIV utility/menu icons with quiet backgrounds shared by artwork family",
       "Sha256": "363976f89bf736a94ff3074eead4e78230a56d4b51656eff9516bd63c1c16e32"
+    },
+    {
+      "InternalName": "HuntHelper",
+      "File": "HuntHelper.png",
+      "SourceRepository": "https://github.com/img02/HuntHelper",
+      "ReferenceIcon": "https://raw.githubusercontent.com/img02/HuntHelper/main/Images/icon.png",
+      "Method": "AI utility-style interpretation of current published artwork; Hunt radar utility on #223747",
+      "Sha256": "7b42c34f46550ddc195b3f7412baa9a16bacfae5280e389b40271733ba292a24"
     },
     {
       "InternalName": "Hunty",
@@ -274,6 +370,14 @@
       "Sha256": "d871cc0a09b21d9bff5272161f3e2ab36ee7f077bbae63859749ec21b0104a04"
     },
     {
+      "InternalName": "Intoner",
+      "File": "Intoner.png",
+      "SourceRepository": "https://github.com/Abelfreyja/Intoner",
+      "ReferenceIcon": "https://raw.githubusercontent.com/Abelfreyja/Intoner/main/Intoner/images/intoner.png",
+      "Method": "AI utility-style interpretation of current published artwork; Intoner lily utility on #403140",
+      "Sha256": "2cd0705c6875cbb7a6b579428299ab8fcd098ce4baa4ff7896d21131aadb0a01"
+    },
+    {
       "InternalName": "InventoryTools",
       "File": "InventoryTools.png",
       "SourceRepository": "https://github.com/Critical-Impact/InventoryTools",
@@ -296,6 +400,14 @@
       "ReferenceIcon": "https://raw.githubusercontent.com/electr0sheep/ItemVendorLocation/main/Images/icon.png",
       "Method": "AI utility-style interpretation of the existing plugin icon with a quiet background shared by artwork family",
       "Sha256": "e25897452a9045a96d6281e730b3ab26c32e838831107faa5fd74049f19f8693"
+    },
+    {
+      "InternalName": "Knightshopper",
+      "File": "Knightshopper.png",
+      "SourceRepository": "https://github.com/Knightmore/Knightshopper",
+      "ReferenceIcon": "https://puni.sh/api/plugins/icon/173",
+      "Method": "AI utility-style interpretation of current published artwork; Knightmore pink utility on #382432",
+      "Sha256": "b921fec78accc4bc4c5129ebdfd03c4228f6e9e0bacfa37ed4eba4df899eadfe"
     },
     {
       "InternalName": "LazyFoodBuff",
@@ -338,12 +450,36 @@
       "Sha256": "58a0cf695d8288a888c778de66adae41b6edf3f88e37c204b8da350509efb7f0"
     },
     {
+      "InternalName": "LightlessSync",
+      "File": "LightlessSync.png",
+      "SourceRepository": "https://git.lightless-sync.org/Lightless-Sync/LightlessClient",
+      "ReferenceIcon": "https://git.lightless-sync.org/Lightless-Sync/LightlessSync/raw/branch/main/LightlessSync/icon.png",
+      "Method": "AI utility-style interpretation of current published artwork; Lightless iris utility on #242A30",
+      "Sha256": "837e36a9f818b28063e0bc7663d545f24352817ef7134102371a816489a61dcd"
+    },
+    {
       "InternalName": "MandervilleHelper",
       "File": "MandervilleHelper.png",
       "SourceRepository": "https://github.com/Kyuuso/dalamud-plugins",
       "ReferenceIcon": "https://raw.githubusercontent.com/Kyuuso/dalamud-plugins/main/plugins/MandervilleHelper/images/icon.png",
       "Method": "AI utility-style interpretation of current published artwork; Aethertek relic helpers on #24243E",
       "Sha256": "374904489ee207032c014e3413290ab389d40bf83f55420105693bf7f552da0c"
+    },
+    {
+      "InternalName": "MappingTheRealm",
+      "File": "MappingTheRealm.png",
+      "SourceRepository": "https://github.com/Knightmore/MappingTheRealm",
+      "ReferenceIcon": "https://puni.sh/api/plugins/icon/189",
+      "Method": "AI utility-style interpretation of current published artwork; Knightmore pink utility on #382432",
+      "Sha256": "756bd9b325ae8065ac4eca17de238c3d35b6e503413503b03a1502ea139ac741"
+    },
+    {
+      "InternalName": "MareSempiterne",
+      "File": "MareSempiterne.png",
+      "SourceRepository": "https://playersync.io/download/plugin/repo.json",
+      "ReferenceIcon": "https://maresempiterne.io/download/plugin/icon.png",
+      "Method": "AI utility-style interpretation of current published artwork; PlayerSync blue utility on #24323C",
+      "Sha256": "68f1297e6c2b93d5bdbd74e8a00d8ae9a0d15a73fc2da76e1ad77699ecea0a2d"
     },
     {
       "InternalName": "Marketbuddy",
@@ -370,6 +506,22 @@
       "Sha256": "3ffd2692b3f3d50db1583f48a7b62f7120767fe214ce8254d16b27150aeaf1a6"
     },
     {
+      "InternalName": "Moodles",
+      "File": "Moodles.png",
+      "SourceRepository": "https://github.com/kawaii/Moodles",
+      "ReferenceIcon": "https://raw.githubusercontent.com/kawaii/Moodles/main/images/icon.png",
+      "Method": "AI utility-style interpretation of current published artwork; Moodles split-heart utility on #24323C",
+      "Sha256": "689894ab5e4ea27c341adfb00f870575fdf5d3600e7f6507ba43ae06345f9048"
+    },
+    {
+      "InternalName": "Namingway",
+      "File": "Namingway.png",
+      "SourceRepository": "https://github.com/MKhayle/NamingWay/",
+      "ReferenceIcon": "https://raw.githubusercontent.com/goatcorp/DalamudPluginsD17/main/stable/Namingway/images/icon.png",
+      "Method": "AI utility-style interpretation of current published artwork; Mappingway portrait utility on #21434A",
+      "Sha256": "0cb58374f3fff1046de72c52aa54fd8a30a16a804b50391564fcdff087e5799f"
+    },
+    {
       "InternalName": "Palantir",
       "File": "Palantir.png",
       "SourceRepository": "https://github.com/PunishXIV/Palantir",
@@ -394,6 +546,14 @@
       "Sha256": "4e52ae3e7338807d311f6022a853589538683b60b77b7e28a92ff578b45574c8"
     },
     {
+      "InternalName": "PetRenamer",
+      "File": "PetRenamer.png",
+      "SourceRepository": "https://github.com/Glyceri/FFXIVPetRenamer",
+      "ReferenceIcon": "https://github.com/Glyceri/FFXIVPetRenamer/raw/main/icon.png",
+      "Method": "AI utility-style interpretation of current published artwork; Pet nickname utility on #2C3045",
+      "Sha256": "3bb8e44516b2184f5cc374969e3c43dacdf31402624d246029ca2428112f9458"
+    },
+    {
       "InternalName": "PhantomHelper",
       "File": "PhantomHelper.png",
       "SourceRepository": "https://github.com/Kyuuso/dalamud-plugins",
@@ -408,6 +568,22 @@
       "ReferenceIcon": "https://raw.githubusercontent.com/goatcorp/DalamudPluginsD17/main/stable/PriceInsight/images/icon.png",
       "Method": "AI utility-style interpretation of the existing plugin icon with a quiet background shared by artwork family",
       "Sha256": "91bc559c8340fab16d5ea59f9fc84afb9a105d6aa1de4ec0072ee1fea01f3ac4"
+    },
+    {
+      "InternalName": "Proteus",
+      "File": "Proteus.png",
+      "SourceRepository": "https://github.com/solona-m/proteus",
+      "ReferenceIcon": "https://dl.solona.info/icon.png",
+      "Method": "AI utility-style interpretation of current published artwork; Proteus folded ribbons utility on #3B2523",
+      "Sha256": "9625fdb5e84572c771fcd28a25519ffdc399b46f74ef1347756e141a81625410"
+    },
+    {
+      "InternalName": "Pulsar",
+      "File": "Pulsar.png",
+      "SourceRepository": "https://github.com/Drovolon/Pulsar",
+      "ReferenceIcon": "https://raw.githubusercontent.com/Drovolon/Pulsar/main/Pulsar/images/icon.png",
+      "Method": "AI utility-style interpretation of current published artwork; Pulsar waveform utility on #24243E",
+      "Sha256": "ef0002de8c688cdbc7ee9a4c32e1a75b523f705844783a4772638589c80e503d"
     },
     {
       "InternalName": "Questionable",
@@ -466,6 +642,14 @@
       "Sha256": "9feb91e6bedf3f0280737567ba452e6587df9391e699ecfe2a102070a5c5944a"
     },
     {
+      "InternalName": "SimpleHeels",
+      "File": "SimpleHeels.png",
+      "SourceRepository": "https://github.com/Caraxi/SimpleHeels",
+      "ReferenceIcon": null,
+      "Method": "Original AI-generated heel and height emblem; no source icon supplied; Simple Heels utility on #34313E",
+      "Sha256": "4e88588e188ad339c1dc784887fa1e9aa15d61e3cb873ada05c6be80a17a0bc0"
+    },
+    {
       "InternalName": "SimpleTweaksPlugin",
       "File": "SimpleTweaksPlugin.png",
       "SourceRepository": "https://github.com/Caraxi/SimpleTweaksPlugin",
@@ -474,12 +658,28 @@
       "Sha256": "82c46cb2c9136f66b62a6e45a6383d923a577979eae70c9219457da9a177f374"
     },
     {
+      "InternalName": "Snowcloak",
+      "File": "Snowcloak.png",
+      "SourceRepository": "https://github.com/Eauldane/SnowcloakClient",
+      "ReferenceIcon": "https://raw.githubusercontent.com/Eauldane/SnowcloakClient/refs/heads/main/Snowcloak/images/logo.png",
+      "Method": "AI utility-style interpretation of current published artwork; Snowcloak snowflake utility on #242A30",
+      "Sha256": "89964f5a372bb84f3005fb15ed2010544791074f2c5851995d843e6c765d7cd5"
+    },
+    {
       "InternalName": "Splatoon",
       "File": "Splatoon.png",
       "SourceRepository": "https://github.com/PunishXIV/Splatoon",
       "ReferenceIcon": "https://puni.sh/api/plugins/icon/10",
       "Method": "AI utility-style interpretation of the existing plugin icon with a quiet background shared by artwork family",
       "Sha256": "f74ecac946fd2b1e56cb4454f5326978c429e38c2a3b0cd5d06eff8e715892ad"
+    },
+    {
+      "InternalName": "Stagehand",
+      "File": "Stagehand.png",
+      "SourceRepository": "https://github.com/universalconquistador/Stagehand",
+      "ReferenceIcon": "https://github.com/universalconquistador/Stagehand/releases/latest/download/icon.png",
+      "Method": "AI utility-style interpretation of current published artwork; Pose gizmo utility on #26303A",
+      "Sha256": "17ffbf87d1f5b027c517e491f72da04169cb34e821ed88dc81ef07ef99db8f54"
     },
     {
       "InternalName": "Steward",
@@ -552,6 +752,14 @@
       "ReferenceIcon": "https://raw.githubusercontent.com/goatcorp/DalamudPluginsD17/main/stable/WTSync/images/icon.png",
       "Method": "AI utility-style interpretation of original plugin artwork; Khloe journal utility on #45372C",
       "Sha256": "4051e78f87c7edd0143d83b1df2a538e077af9de0d87d05205bd354e118c3e7b"
+    },
+    {
+      "InternalName": "XivSyncManager",
+      "File": "XivSyncManager.png",
+      "SourceRepository": "https://github.com/kaldigo/xiv-sync-manager",
+      "ReferenceIcon": "https://raw.githubusercontent.com/kaldigo/xiv-sync-manager/testing/assets/icon.png",
+      "Method": "AI utility-style interpretation of current published artwork; Kaldigo cyan-magenta on #272640",
+      "Sha256": "9797ea3ad38c8456a96c0fc640f801ef5feeaff4fbee6dca023dfaad8db9f127"
     },
     {
       "InternalName": "YesAlready",
