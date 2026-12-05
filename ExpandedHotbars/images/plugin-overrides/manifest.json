@@ -34,6 +34,14 @@
       "Sha256": "bec0ccff2f696a139244816c432897ada8b55c2688360455c79c216ad60b43c6"
     },
     {
+      "InternalName": "AetherSync",
+      "File": "AetherSync.png",
+      "SourceRepository": "https://github.com/kaldigo/AetherSync",
+      "ReferenceIcon": "https://raw.githubusercontent.com/kaldigo/AetherSync/v3.3.3.1/aethersync/assets/icon.png",
+      "Method": "AI utility-style interpretation of the Kaldigo fork chain-link emblem; cyan/magenta on shared indigo",
+      "Sha256": "f86a140b0e3dff51a5fb2dbdfa3f2042a5cf2c91743f2d6623401a4d149bbeaa"
+    },
+    {
       "InternalName": "Aetherworks",
       "File": "Aetherworks.png",
       "SourceRepository": "https://github.com/kaldigo/FFXIVAetherworks",

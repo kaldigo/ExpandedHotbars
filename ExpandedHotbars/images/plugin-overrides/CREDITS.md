@@ -162,3 +162,7 @@ These 25 hotbar renderings use the built-in image generator. All use their publi
 | XIV Sync Manager (Honse testing fork) | [Published source](https://github.com/kaldigo/xiv-sync-manager) | [Original icon](https://raw.githubusercontent.com/kaldigo/xiv-sync-manager/testing/assets/icon.png) | AGPL-3.0 (text retained) |
 
 Cope, Seethe, Meld uses an original generated materia-gem, downward arrow and equipment-socket emblem in the Puni.sh orange/coral palette on brown. The [published feed](https://puni.sh/api/repository/xan) and [source repository](https://github.com/xanunderscore/CopeSeetheMeld) supply no icon. No third-party source artwork is incorporated. The repository's AGPL-3.0 license is retained in `licenses/CopeSeetheMeld.txt`. Generated with the built-in image tool.
+
+## 5 December 2026 addition
+
+AetherSync uses a built-in-image-generator interpretation of the [Kaldigo fork icon](https://raw.githubusercontent.com/kaldigo/AetherSync/v3.3.3.1/aethersync/assets/icon.png), preserving its two diagonal open chain links and diamond accents in cyan/magenta on shared indigo. Source: [kaldigo/AetherSync](https://github.com/kaldigo/AetherSync). The repository's source license text is retained verbatim in `licenses/AetherSync.txt`; see that text for its terms.
