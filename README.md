@@ -10,7 +10,7 @@ This fork is maintained at [kaldigo/ExpandedHotbars](https://github.com/kaldigo/
 based on [MidoriKami/ExpandedHotbars](https://github.com/MidoriKami/ExpandedHotbars).
 Upstream authorship and the existing license are retained.
 
-Add this custom repository in `/xlsettings` → Experimental → Custom Plugin Repositories:
+Add this custom repository in `/xlsettings` â†’ Experimental â†’ Custom Plugin Repositories:
 
 ```text
 https://raw.githubusercontent.com/kaldigo/DalamudPlugins/main/pluginmaster.json
@@ -121,7 +121,7 @@ the automated configuration regressions do not start the game or native UI.
 Repository setup for this workflow:
 
 1. Put these workflows on the destination's default branch and enable GitHub Actions.
-2. Under **Settings → Actions → General → Workflow permissions**, allow GitHub Actions
+2. Under **Settings â†’ Actions â†’ General â†’ Workflow permissions**, allow GitHub Actions
    to create pull requests. Repository or organization policies must also allow this.
 3. Run **Check upstream updates** manually once to verify repository permissions.
 
@@ -247,8 +247,8 @@ click fallbacks, export/import compatibility and icon corner masking.
 
 ### Packaged hotbar icon overrides
 
-The bundled icon set covers Dalamud and all 92 plugins in the installed-plugin audit
-of 3 December 2026, including plugins that have not yet been favourited. Each is a generated
+The bundled icon set covers Dalamud and all 93 plugins in the installed-plugin audit
+of 5 December 2026, including plugins that have not yet been favourited. Each is a generated
 reinterpretation of its original icon using native utility/menu icons as the visual
 style reference, with simple raised symbols and quiet background colours shared by artwork family.
 The cyan/magenta Kaldigo set shares indigo, the matching coral Punish-style set
