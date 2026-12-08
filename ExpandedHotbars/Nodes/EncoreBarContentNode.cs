@@ -14,7 +14,7 @@ public sealed class EncoreBarContentNode : ResNode {
     private string[] keys = [];
 
     public void Populate(IReadOnlyList<EncoreBarEntry> entries, PluginBarLayout layout, Vector2 spacing,
-        bool clickable, EncorePresetSource source, Action onPreset, Action<string> onFolder, string? openFolder) {
+        bool clickable, EncorePresetSource source, Action onPreset, Action<string> onFolder, string? openFolder, bool includePadding = true) {
         var next = entries.Select(e => e.Key).ToArray();
         if (!keys.SequenceEqual(next)) {
             foreach (var slot in slots) slot.Dispose();
@@ -35,10 +35,11 @@ public sealed class EncoreBarContentNode : ResNode {
             }
         }
         var step = new Vector2(44) + spacing;
-        Size = new Vector2(layout.Columns, layout.Rows) * step + new Vector2(16);
+        var inset = includePadding ? new Vector2(8) : Vector2.Zero;
+        Size = new Vector2(layout.Columns, layout.Rows) * step + 2 * inset;
         for (var index = 0; index < slots.Count; index++) {
             var node = slots[index];
-            node.Position = new Vector2(8) + layout.GetPosition(index) * step;
+            node.Position = inset + layout.GetPosition(index) * step;
             if (node is EncorePresetSlotNode preset) {
                 preset.Preset = entries[index].Preset!;
                 preset.AllowClicking = clickable;

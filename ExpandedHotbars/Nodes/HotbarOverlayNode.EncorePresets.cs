@@ -59,14 +59,14 @@ public sealed partial class HotbarOverlayNode {
         for (var node = Node; node is not null; node = node->ParentNode) scale *= new Vector2(node->GetScaleX(), node->GetScaleY());
         scale = Vector2.Max(scale, new Vector2(0.01f));
         var origin = ScreenPosition;
-        var parent = new PopupBounds(origin, Size * scale);
+        // Match the slot grid rather than including the root bar's invisible outer padding.
+        var parent = new PopupBounds(origin + new Vector2(8) * scale, (Size - new Vector2(16)) * scale);
         var ancestors = new List<PopupBounds> { parent };
         var vertical = feature.Direction is PluginFillDirection.TopToBottom or PluginFillDirection.BottomToTop;
         var content = encoreContent!;
-        var offset = Vector2.Zero;
         for (var depth = 0; depth < encoreNavigation.Path.Count; depth++) {
             var id = encoreNavigation.Path[depth];
-            if (content.FolderBounds(id) is not { } button) { encoreNavigation.Truncate(depth); break; }
+            if (content.FolderBounds(id) is null) { encoreNavigation.Truncate(depth); break; }
             if (depth < encorePanels.Count && encorePanels[depth].FolderId != id) TrimEncorePanels(depth);
             var level = depth;
             if (depth == encorePanels.Count) {
@@ -78,14 +78,12 @@ public sealed partial class HotbarOverlayNode {
             var next = depth + 1 < encoreNavigation.Path.Count ? encoreNavigation.Path[depth + 1] : null;
             current.Populate(feature, Config, source, screen / scale, OnEncorePresetInvoked,
                 folder => encoreNavigation.Toggle(level + 1, folder), next);
-            var anchor = new PopupBounds(origin + (offset + button.Position) * scale, button.Size * scale);
-            var placed = EncorePopupPlacement.Place(anchor, parent, current.Size * scale, screen, vertical, Config.AnchorRight, ancestors);
+            var placed = EncorePopupPlacement.Place(parent, current.Size * scale, screen, vertical, Config.AnchorRight, ancestors);
             current.Position = (placed - origin) / scale;
             parent = new PopupBounds(placed, current.Size * scale);
             encoreScreenBounds.Add(parent);
             ancestors.Add(parent);
             content = current.Content;
-            offset = current.Position;
         }
         TrimEncorePanels(encoreNavigation.Path.Count);
     }

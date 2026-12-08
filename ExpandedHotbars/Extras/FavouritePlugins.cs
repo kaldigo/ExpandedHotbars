@@ -36,7 +36,7 @@ public class FavouritePlugins : ExtrasBase {
         }
         ImGui.TextWrapped("Reverses the order of rows or columns, keeping the selected fill direction inside each one.");
         if (ImGui.Checkbox("Fill from centre", ref CenterFill)) System.Config.Save();
-        if (CenterFill) ImGui.TextWrapped("Centres each occupied row or column. New entries appear on the left (horizontal) or above (vertical), shifting the group to stay centred.");
+        if (CenterFill) ImGui.TextWrapped("Keeps centred groups on whole slots. Fill direction controls growth and any bias: left/right for horizontal rows, up/down for columns. Five-wide right-to-left: slot 3, then slots 2-3, then 2-4.");
         ImGui.Separator();
         ImGui.TextWrapped("Dalamud is the first slot: left-click opens the plugin list; right-click opens Dalamud settings.");
         ImGui.TextWrapped("Horizontal directions keep the configured width and add rows. Vertical directions keep the configured height and add columns. The default repository comes first, then custom repositories alphabetically, with plugins alphabetical inside each group.");

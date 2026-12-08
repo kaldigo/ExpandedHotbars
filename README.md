@@ -55,10 +55,12 @@ the Encore Presets option to restore that bar's saved actions.
 
 Both options are off by default, preserving existing hotbars and saved layouts.
 Enable **Fill from centre** in either **Encore Presets** or **Favourite Plugins**
-to centre the occupied part of every row or column. Entries are added on the
-left in a horizontal layout, or above in a vertical layout; existing entries
-shift to keep the whole group centred. Even counts use half-slot offsets. The
-selected direction determines the axis, and reverse wrapping still determines
+to centre the occupied part of every row or column. Entries grow in the selected
+fill direction and shift to keep the group centred on whole slots. If exact
+centering would require half slots, right-to-left favours left, left-to-right
+favours right, bottom-to-top favours up, and top-to-bottom favours down. For a
+five-wide right-to-left row: one icon occupies slot 3; two occupy slots 2-3; three
+occupy slots 2-4. Reverse wrapping still determines
 the order of rows/columns. Turning centre filling off restores normal fill order.
 
 In **Encore Presets**, enable **Browse folders in anchored panels** to replace
@@ -70,12 +72,15 @@ their saved order. Favourites-only filtering retains the folders leading to
 matching presets. Empty folders remain browsable when favourites-only is off.
 
 Click a folder to open/close its contents; selecting a sibling closes the previous
-branch. Nested panels are positioned relative to their own folder buttons and
-follow the parent bar's position and scale. Horizontal bars prefer opening above;
+branch. Subfolders use the same configured width as the parent, with no added
+background, outer padding or gap. Each level is centred on the parent bar and
+follows its position, spacing and scale, like another row or column of that bar.
+Horizontal bars prefer opening above;
 vertical bars open inward, to the right for left-mounted bars or left when anchored
 at the right. Panels flip or shift to stay inside the screen and avoid their
-ancestors where space allows. Large folders have previous/next pages instead of
-extending off screen. Escape, clicking outside, selecting a preset, changing
+ancestors where space allows. Lists exceeding their layout or available screen
+space receive a compact page button; it cycles without widening the configured bar.
+Escape, clicking outside, selecting a preset, changing
 filters, or hiding the owning bar closes the folder tree. **Close After Use**
 still controls whether selecting a preset also disables the owning bar.
 

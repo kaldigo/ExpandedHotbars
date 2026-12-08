@@ -34,7 +34,7 @@ public class EncorePresets : ExtrasBase {
         }
         ImGui.TextWrapped("Reverses the order of rows or columns, keeping the selected fill direction inside each one.");
         if (ImGui.Checkbox("Fill from centre", ref CenterFill)) System.Config.Save();
-        if (CenterFill) ImGui.TextWrapped("Centres each occupied row or column. New entries appear on the left (horizontal) or above (vertical), shifting the group to stay centred.");
+        if (CenterFill) ImGui.TextWrapped("Keeps centred groups on whole slots. Fill direction controls growth and any bias: left/right for horizontal rows, up/down for columns. Five-wide right-to-left: slot 3, then slots 2-3, then 2-4.");
         ImGui.Separator();
         var source = System.HotbarController.EncorePresets;
         source.Refresh();
@@ -53,7 +53,7 @@ public class EncorePresets : ExtrasBase {
         }
         if (ImGui.Checkbox("Browse folders in anchored panels", ref FolderNavigation)) System.Config.Save();
         if (FolderNavigation) {
-            ImGui.TextWrapped("Shows direct presets and child folders. Click folders to open or close their contents. Panels follow their folder button and stay on screen. Escape or clicking outside closes the tree.");
+            ImGui.TextWrapped("Shows direct presets and child folders. Click folders to open or close their contents as matching-width rows above or beside this bar. Escape or clicking outside closes the tree.");
         }
         else if (ImGui.Checkbox("Include subfolders", ref IncludeSubfolders)) System.Config.Save();
         ImGui.Separator();

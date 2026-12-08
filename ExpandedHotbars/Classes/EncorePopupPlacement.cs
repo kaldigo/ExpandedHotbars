@@ -12,13 +12,12 @@ public readonly record struct PopupBounds(Vector2 Position, Vector2 Size) {
 
 public static class EncorePopupPlacement {
     /// <summary>Open above horizontal bars or inward from vertical screen-edge bars; flip before clamping.</summary>
-    public static Vector2 Place(PopupBounds button, PopupBounds parent, Vector2 size, Vector2 screen, bool vertical, bool rightAnchor,
+    public static Vector2 Place(PopupBounds parent, Vector2 size, Vector2 screen, bool vertical, bool rightAnchor,
         IReadOnlyList<PopupBounds>? ancestors = null) {
-        const float gap = 6;
-        var above = new Vector2(button.Position.X + button.Size.X / 2 - size.X / 2, parent.Position.Y - gap - size.Y);
-        var below = new Vector2(above.X, parent.End.Y + gap);
-        var right = new Vector2(parent.End.X + gap, button.Position.Y + button.Size.Y / 2 - size.Y / 2);
-        var left = new Vector2(parent.Position.X - gap - size.X, right.Y);
+        var above = new Vector2(parent.Position.X + (parent.Size.X - size.X) / 2, parent.Position.Y - size.Y);
+        var below = new Vector2(above.X, parent.End.Y);
+        var right = new Vector2(parent.End.X, parent.Position.Y + (parent.Size.Y - size.Y) / 2);
+        var left = new Vector2(parent.Position.X - size.X, right.Y);
         Vector2[] candidates = vertical
             ? rightAnchor ? [left, right, above, below] : [right, left, above, below]
             : [above, below, right, left];

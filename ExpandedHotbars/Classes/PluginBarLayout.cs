@@ -16,7 +16,7 @@ public readonly record struct PluginBarLayout(int Columns, int Rows, PluginFillD
         };
     }
 
-    /// <summary>Fractional slots keep odd and even occupied groups exactly centred.</summary>
+    /// <summary>Keep groups on the slot grid, using the fill direction when an exact centre falls between slots.</summary>
     public Vector2 GetPosition(int index) {
         if (!CenterFill) {
             var (row, column) = GetSlot(index);
@@ -26,7 +26,9 @@ public readonly record struct PluginBarLayout(int Columns, int Rows, PluginFillD
         var length = vertical ? Rows : Columns;
         var group = index / length;
         var occupied = Math.Min(length, Count - group * length);
-        var position = (length - occupied) / 2f + occupied - 1 - index % length;
+        var forward = Direction is PluginFillDirection.LeftToRight or PluginFillDirection.TopToBottom;
+        var start = (length - occupied + (forward ? 1 : 0)) / 2;
+        var position = start + (forward ? index % length : occupied - 1 - index % length);
         if (ReverseWrap) group = (vertical ? Columns : Rows) - 1 - group;
         return vertical ? new Vector2(group, position) : new Vector2(position, group);
     }
