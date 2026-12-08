@@ -14,11 +14,12 @@ public enum PluginFillDirection {
 public class FavouritePlugins : ExtrasBase {
     public PluginFillDirection Direction = PluginFillDirection.LeftToRight;
     public bool ReverseWrap;
+    public bool CenterFill;
 
     public override string Name => "Favourite Plugins";
     public override string Label => "Populate with favourite Dalamud plugins";
     public override bool HasConfiguration => true;
-    public override Vector2 ConfigSize => new(380, 340);
+    public override Vector2 ConfigSize => new(400, 420);
 
     public override void DrawConfig() {
         string[] labels = ["Left -> Right", "Right -> Left", "Top -> Bottom", "Bottom -> Top"];
@@ -34,6 +35,8 @@ public class FavouritePlugins : ExtrasBase {
             System.Config.Save();
         }
         ImGui.TextWrapped("Reverses the order of rows or columns, keeping the selected fill direction inside each one.");
+        if (ImGui.Checkbox("Fill from centre", ref CenterFill)) System.Config.Save();
+        if (CenterFill) ImGui.TextWrapped("Centres each occupied row or column. New entries appear on the left (horizontal) or above (vertical), shifting the group to stay centred.");
         ImGui.Separator();
         ImGui.TextWrapped("Dalamud is the first slot: left-click opens the plugin list; right-click opens Dalamud settings.");
         ImGui.TextWrapped("Horizontal directions keep the configured width and add rows. Vertical directions keep the configured height and add columns. The default repository comes first, then custom repositories alphabetically, with plugins alphabetical inside each group.");

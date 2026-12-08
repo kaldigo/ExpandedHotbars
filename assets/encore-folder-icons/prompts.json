@@ -1,0 +1,212 @@
+[
+  {
+    "name": "Dances",
+    "slug": "dances",
+    "palette": "warm bronze",
+    "concept": "A simplified ivory faceless dancer in a lively bent-knee dance pose, with two musical notes.",
+    "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: A simplified ivory faceless dancer in a lively bent-knee dance pose, with two musical notes. BACKGROUND: muted desaturated warm bronze softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
+  },
+  {
+    "name": "Solo",
+    "slug": "solo",
+    "palette": "muted cobalt blue",
+    "concept": "One simplified ivory faceless standing performer under a small spotlight cone.",
+    "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: One simplified ivory faceless standing performer under a small spotlight cone. BACKGROUND: muted desaturated muted cobalt blue softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
+  },
+  {
+    "name": "Pop & K-Pop",
+    "slug": "pop-k-pop",
+    "palette": "dusty rose pink",
+    "concept": "A diagonally tilted stage microphone with one bold musical note and two small energetic motion marks.",
+    "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: A diagonally tilted stage microphone with one bold musical note and two small energetic motion marks. BACKGROUND: muted desaturated dusty rose pink softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
+  },
+  {
+    "name": "Vocaloid & J-Pop",
+    "slug": "vocaloid-j-pop",
+    "palette": "muted turquoise",
+    "concept": "A futuristic studio microphone between a pair of chunky headphones, with a small musical note.",
+    "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: A futuristic studio microphone between a pair of chunky headphones, with a small musical note. BACKGROUND: muted desaturated muted turquoise softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
+  },
+  {
+    "name": "Games & Memes",
+    "slug": "games-memes",
+    "palette": "muted violet",
+    "concept": "A chunky game controller with two large buttons and a tiny playful four-point sparkle.",
+    "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: A chunky game controller with two large buttons and a tiny playful four-point sparkle. BACKGROUND: muted desaturated muted violet softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
+  },
+  {
+    "name": "Ballet",
+    "slug": "ballet",
+    "palette": "soft mauve",
+    "concept": "A simplified ivory faceless ballet dancer balancing in an elegant arabesque pose with arms gracefully lifted.",
+    "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: A simplified ivory faceless ballet dancer balancing in an elegant arabesque pose with arms gracefully lifted. BACKGROUND: muted desaturated soft mauve softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
+  },
+  {
+    "name": "Pole",
+    "slug": "pole",
+    "palette": "muted burgundy",
+    "concept": "A simplified ivory faceless acrobatic dancer in a side balance beside a straight vertical dance pole. Abstract sports pictogram, non-explicit.",
+    "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: A simplified ivory faceless acrobatic dancer in a side balance beside a straight vertical dance pole. Abstract sports pictogram, non-explicit. BACKGROUND: muted desaturated muted burgundy softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
+  },
+  {
+    "name": "Duo",
+    "slug": "duo",
+    "palette": "muted amber",
+    "concept": "Two simplified ivory faceless performers facing one another with hands lightly linked in a partnered dance pose.",
+    "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: Two simplified ivory faceless performers facing one another with hands lightly linked in a partnered dance pose. BACKGROUND: muted desaturated muted amber softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
+  },
+  {
+    "name": "Now I Know",
+    "slug": "now-i-know",
+    "palette": "muted sky blue",
+    "concept": "A large glowing lightbulb above two small interlinked musical notes, conveying a sudden discovery.",
+    "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: A large glowing lightbulb above two small interlinked musical notes, conveying a sudden discovery. BACKGROUND: muted desaturated muted sky blue softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
+  },
+  {
+    "name": "Will Power",
+    "slug": "will-power",
+    "palette": "muted crimson",
+    "concept": "A confident ivory clenched raised fist with a small starburst behind it, conveying determination.",
+    "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: A confident ivory clenched raised fist with a small starburst behind it, conveying determination. BACKGROUND: muted desaturated muted crimson softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
+  },
+  {
+    "name": "Idles",
+    "slug": "idles",
+    "palette": "muted sage green",
+    "concept": "A relaxed simplified ivory faceless person casually resting beside a small hourglass.",
+    "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: A relaxed simplified ivory faceless person casually resting beside a small hourglass. BACKGROUND: muted desaturated muted sage green softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
+  },
+  {
+    "name": "Standing",
+    "slug": "standing",
+    "palette": "muted slate blue",
+    "concept": "A simplified ivory faceless person standing upright, hands resting on hips, a clear balanced silhouette.",
+    "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: A simplified ivory faceless person standing upright, hands resting on hips, a clear balanced silhouette. BACKGROUND: muted desaturated muted slate blue softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
+  },
+  {
+    "name": "Ground Sitting",
+    "slug": "ground-sitting",
+    "palette": "muted terracotta",
+    "concept": "A simplified ivory faceless person sitting cross-legged on a small round cushion.",
+    "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: A simplified ivory faceless person sitting cross-legged on a small round cushion. BACKGROUND: muted desaturated muted terracotta softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
+  },
+  {
+    "name": "Chairs & Benches",
+    "slug": "chairs-benches",
+    "palette": "muted olive",
+    "concept": "One elegant ivory chair beside a small simple park bench, strong recognizable seat silhouettes.",
+    "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: One elegant ivory chair beside a small simple park bench, strong recognizable seat silhouettes. BACKGROUND: muted desaturated muted olive softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
+  },
+  {
+    "name": "Leaning",
+    "slug": "leaning",
+    "palette": "muted denim blue",
+    "concept": "A simplified ivory faceless person leaning one shoulder casually against a short brick wall.",
+    "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: A simplified ivory faceless person leaning one shoulder casually against a short brick wall. BACKGROUND: muted desaturated muted denim blue softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
+  },
+  {
+    "name": "Lying & Reclining",
+    "slug": "lying-reclining",
+    "palette": "muted lavender",
+    "concept": "A simplified ivory faceless person reclining comfortably along a chaise lounge, one arm resting behind the head.",
+    "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: A simplified ivory faceless person reclining comfortably along a chaise lounge, one arm resting behind the head. BACKGROUND: muted desaturated muted lavender softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
+  },
+  {
+    "name": "Activities & Props",
+    "slug": "activities-props",
+    "palette": "muted golden brown",
+    "concept": "An ivory theatrical top hat, a small star-tipped magician wand and one simple juggling ball.",
+    "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: An ivory theatrical top hat, a small star-tipped magician wand and one simple juggling ball. BACKGROUND: muted desaturated muted golden brown softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
+  },
+  {
+    "name": "Gestures & Interactions",
+    "slug": "gestures-interactions",
+    "palette": "muted teal",
+    "concept": "Two simplified ivory hands reaching toward one another in a friendly greeting, with two small greeting motion marks.",
+    "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: Two simplified ivory hands reaching toward one another in a friendly greeting, with two small greeting motion marks. BACKGROUND: muted desaturated muted teal softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
+  },
+  {
+    "name": "Cheers & Celebrations",
+    "slug": "cheers-celebrations",
+    "palette": "muted coral",
+    "concept": "Two small ivory celebration cups clinking beneath a three-ray burst and a few tiny confetti diamonds.",
+    "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: Two small ivory celebration cups clinking beneath a three-ray burst and a few tiny confetti diamonds. BACKGROUND: muted desaturated muted coral softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
+  },
+  {
+    "name": "Gestures",
+    "slug": "gestures",
+    "palette": "muted mint green",
+    "concept": "One clearly readable ivory open hand making a friendly waving gesture, with two short curved motion marks.",
+    "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: One clearly readable ivory open hand making a friendly waving gesture, with two short curved motion marks. BACKGROUND: muted desaturated muted mint green softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
+  },
+  {
+    "name": "Flourishes",
+    "slug": "flourishes",
+    "palette": "muted royal purple",
+    "concept": "A graceful curling ivory ribbon looping around a small four-point star, a theatrical flourish.",
+    "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: A graceful curling ivory ribbon looping around a small four-point star, a theatrical flourish. BACKGROUND: muted desaturated muted royal purple softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
+  },
+  {
+    "name": "Affection",
+    "slug": "affection",
+    "palette": "muted dusty pink",
+    "concept": "A large ivory heart nestled between two cute simple ivory cat paws, conveying gentle affection.",
+    "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: A large ivory heart nestled between two cute simple ivory cat paws, conveying gentle affection. BACKGROUND: muted desaturated muted dusty pink softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
+  },
+  {
+    "name": "Playful Interactions",
+    "slug": "playful-interactions",
+    "palette": "muted apricot",
+    "concept": "Two cute ivory cat paws playfully batting a little star-shaped toy between them.",
+    "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: Two cute ivory cat paws playfully batting a little star-shaped toy between them. BACKGROUND: muted desaturated muted apricot softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
+  },
+  {
+    "name": "NSFW",
+    "slug": "nsfw",
+    "palette": "muted dark plum",
+    "concept": "An elegant ivory masquerade eye mask above a small closed heart-shaped padlock. Discreet fantasy theatre symbolism only, non-explicit.",
+    "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: An elegant ivory masquerade eye mask above a small closed heart-shaped padlock. Discreet fantasy theatre symbolism only, non-explicit. BACKGROUND: muted desaturated muted dark plum softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
+  },
+  {
+    "name": "Seated & Reclining",
+    "slug": "seated-reclining",
+    "palette": "muted aubergine",
+    "concept": "A plush ivory chaise lounge with a round pillow and a small crescent moon above it. No person.",
+    "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: A plush ivory chaise lounge with a round pillow and a small crescent moon above it. No person. BACKGROUND: muted desaturated muted aubergine softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
+  },
+  {
+    "name": "Props & Devices",
+    "slug": "props-devices",
+    "palette": "muted petrol blue",
+    "concept": "A small ivory gear wheel beside a star-tipped magic wand and a rounded toolbox, compact fantasy gadget emblem.",
+    "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: A small ivory gear wheel beside a star-tipped magic wand and a rounded toolbox, compact fantasy gadget emblem. BACKGROUND: muted desaturated muted petrol blue softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
+  },
+  {
+    "name": "Seated & Ground",
+    "slug": "seated-ground",
+    "palette": "muted russet",
+    "concept": "Two ivory cushions, one upright and one flat on a short floor line, with a small seated-person silhouette above them.",
+    "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: Two ivory cushions, one upright and one flat on a short floor line, with a small seated-person silhouette above them. BACKGROUND: muted desaturated muted russet softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
+  },
+  {
+    "name": "Scenes",
+    "slug": "scenes",
+    "palette": "muted wine red",
+    "concept": "An ivory theatre stage with two drawn-back curtains framing a single bright four-point star.",
+    "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: An ivory theatre stage with two drawn-back curtains framing a single bright four-point star. BACKGROUND: muted desaturated muted wine red softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
+  },
+  {
+    "name": "Mechanical",
+    "slug": "mechanical",
+    "palette": "muted steel blue",
+    "concept": "Two interlocking ivory cogwheels with one short piston beside them, a readable clockwork emblem.",
+    "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: Two interlocking ivory cogwheels with one short piston beside them, a readable clockwork emblem. BACKGROUND: muted desaturated muted steel blue softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
+  },
+  {
+    "name": "Creature & Fantasy",
+    "slug": "creature-fantasy",
+    "palette": "muted emerald",
+    "concept": "A cute friendly ivory dragon head with rounded horns and small pointed ears, beside one faceted magic crystal.",
+    "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: A cute friendly ivory dragon head with rounded horns and small pointed ears, beside one faceted magic crystal. BACKGROUND: muted desaturated muted emerald softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
+  }
+]

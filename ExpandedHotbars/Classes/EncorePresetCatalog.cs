@@ -9,6 +9,7 @@ namespace ExpandedHotbars.Classes;
 public sealed class EncorePresetCatalog {
     public List<EncorePreset> Presets { get; set; } = [];
     public List<EncoreFolder> Folders { get; set; } = [];
+    public List<string> FolderOrder { get; set; } = [];
     public HashSet<string> FavoritePresetIds { get; set; } = [];
 
     public static EncorePresetCatalog Parse(string json) {
@@ -52,6 +53,25 @@ public sealed class EncorePresetCatalog {
         var preset = Presets.FirstOrDefault(p => p.Id == presetId);
         return preset is { Enabled: true, Command: { } command } && canRun(preset) && dispatch(command);
     }
+
+    public IReadOnlyList<EncoreBarEntry> Children(bool favouritesOnly, string? folderId) {
+        var folders = Folders.Where(f => !f.IsRoutineFolder).DistinctBy(f => f.Id).ToArray();
+        var known = folders.Select(f => f.Id).ToHashSet();
+        // Missing parents are exposed at the root instead of silently losing their contents.
+        bool AtLevel(string? parent) => folderId is null ? parent is null || !known.Contains(parent) : parent == folderId;
+        var order = (FolderOrder ?? []).Select((id, index) => (id, index)).DistinctBy(x => x.id).ToDictionary(x => x.id, x => x.index);
+        var children = folders.Where(f => f.Id != folderId && AtLevel(f.ParentFolderId))
+            .Where(f => !favouritesOnly || Select(true, f.Id, true).Count > 0)
+            .OrderBy(f => order.GetValueOrDefault(f.Id, int.MaxValue))
+            .Select(f => new EncoreBarEntry(null, f));
+        var presets = Select(favouritesOnly, folderId, false)
+            .Where(p => AtLevel(p.FolderId)).Select(p => new EncoreBarEntry(p, null));
+        return children.Concat(presets).ToArray();
+    }
+}
+
+public sealed record EncoreBarEntry(EncorePreset? Preset, EncoreFolder? Folder) {
+    public string Key => Folder is { } folder ? "folder:" + folder.Id : "preset:" + Preset!.Id;
 }
 
 public sealed record EncorePreset {

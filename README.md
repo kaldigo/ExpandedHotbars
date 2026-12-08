@@ -51,6 +51,47 @@ Encore is optional: normal hotbars and other features work without it. If an
 Encore bar is enabled without Encore, it has no usable preset buttons; disable
 the Encore Presets option to restore that bar's saved actions.
 
+### Optional centre filling and folder panels
+
+Both options are off by default, preserving existing hotbars and saved layouts.
+Enable **Fill from centre** in either **Encore Presets** or **Favourite Plugins**
+to centre the occupied part of every row or column. Entries are added on the
+left in a horizontal layout, or above in a vertical layout; existing entries
+shift to keep the whole group centred. Even counts use half-slot offsets. The
+selected direction determines the axis, and reverse wrapping still determines
+the order of rows/columns. Turning centre filling off restores normal fill order.
+
+In **Encore Presets**, enable **Browse folders in anchored panels** to replace
+the flat descendant list with immediate child folders and direct presets. The
+selected Encore folder is the root: selecting **Dances**, for example, shows
+its subfolders rather than an extra Dances button. **All folders** starts at
+Encore's root. Folder buttons follow Encore's saved folder order; presets retain
+their saved order. Favourites-only filtering retains the folders leading to
+matching presets. Empty folders remain browsable when favourites-only is off.
+
+Click a folder to open/close its contents; selecting a sibling closes the previous
+branch. Nested panels are positioned relative to their own folder buttons and
+follow the parent bar's position and scale. Horizontal bars prefer opening above;
+vertical bars open inward, to the right for left-mounted bars or left when anchored
+at the right. Panels flip or shift to stay inside the screen and avoid their
+ancestors where space allows. Large folders have previous/next pages instead of
+extending off screen. Escape, clicking outside, selecting a preset, changing
+filters, or hiding the owning bar closes the folder tree. **Close After Use**
+still controls whether selecting a preset also disables the owning bar.
+
+Folder browsing does not create saved hotbars or change Encore's settings. Turning
+it off restores the existing **Include subfolders** option and its saved value.
+It can be combined with centre filling or used independently. Native clicking,
+dragging, global HUD scaling, overlapping game windows and edge placement still
+need in-game acceptance testing; automated checks cover layout geometry,
+navigation/filtering, paging and configuration compatibility.
+
+Folder images are matched by name from `images/encore-folders/`; unknown folders
+use a game-icon fallback. Repeated names share an icon. The shipped icons are
+original imagegen artwork using non-explicit symbols, with prompts and export
+provenance in `assets/encore-folder-icons/`. Preset icons continue to come from
+Encore.
+
 ### Local setup
 
 Install the .NET 10 SDK and Dalamud API 15 development references. The normal

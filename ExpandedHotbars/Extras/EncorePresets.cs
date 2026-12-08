@@ -8,6 +8,8 @@ namespace ExpandedHotbars.Extras;
 public class EncorePresets : ExtrasBase {
     public PluginFillDirection Direction = PluginFillDirection.LeftToRight;
     public bool ReverseWrap;
+    public bool CenterFill;
+    public bool FolderNavigation;
     public bool FavouritesOnly;
     public string? FolderId;
     public bool IncludeSubfolders = true;
@@ -15,7 +17,7 @@ public class EncorePresets : ExtrasBase {
     public override string Name => "Encore Presets";
     public override string Label => "Populate with Encore presets";
     public override bool HasConfiguration => true;
-    public override Vector2 ConfigSize => new(420, 540);
+    public override Vector2 ConfigSize => new(440, 650);
 
     public override void DrawConfig() {
         string[] labels = ["Left -> Right", "Right -> Left", "Top -> Bottom", "Bottom -> Top"];
@@ -31,6 +33,8 @@ public class EncorePresets : ExtrasBase {
             System.Config.Save();
         }
         ImGui.TextWrapped("Reverses the order of rows or columns, keeping the selected fill direction inside each one.");
+        if (ImGui.Checkbox("Fill from centre", ref CenterFill)) System.Config.Save();
+        if (CenterFill) ImGui.TextWrapped("Centres each occupied row or column. New entries appear on the left (horizontal) or above (vertical), shifting the group to stay centred.");
         ImGui.Separator();
         var source = System.HotbarController.EncorePresets;
         source.Refresh();
@@ -47,7 +51,11 @@ public class EncorePresets : ExtrasBase {
             }
             ImGui.EndCombo();
         }
-        if (ImGui.Checkbox("Include subfolders", ref IncludeSubfolders)) System.Config.Save();
+        if (ImGui.Checkbox("Browse folders in anchored panels", ref FolderNavigation)) System.Config.Save();
+        if (FolderNavigation) {
+            ImGui.TextWrapped("Shows direct presets and child folders. Click folders to open or close their contents. Panels follow their folder button and stay on screen. Escape or clicking outside closes the tree.");
+        }
+        else if (ImGui.Checkbox("Include subfolders", ref IncludeSubfolders)) System.Config.Save();
         ImGui.Separator();
         ImGui.TextWrapped("Uses preset icons and saved order from Encore. Click a preset to run its Encore command. Only enabled presets with custom commands are listed. Save changes in Encore to refresh this bar.");
         ImGui.TextWrapped("Horizontal directions keep the configured width and add rows. Vertical directions keep the configured height and add columns. Encore Presets takes priority over Favourite Plugins on the same bar. Saved hotbar actions return when this option is disabled.");
