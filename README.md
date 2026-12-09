@@ -77,14 +77,17 @@ containing direct presets keep their folder buttons. Navigation still starts
 inside the selected root and never includes unrelated branches.
 
 Click a folder to open/close its contents; selecting a sibling closes the previous
-branch. Subfolders use the same configured width as the parent, with no added
+branch. Horizontal subfolders use the same configured width as the parent;
+vertical subfolders keep the configured height and add columns, ignoring the
+width setting just like normal vertical bars. There is no added
 background, outer padding or gap. Each level is centred on the parent bar and
 follows its position, spacing and scale, like another row or column of that bar.
 Horizontal bars prefer opening above;
 vertical bars open inward, to the right for left-mounted bars or left when anchored
 at the right. Panels flip or shift to stay inside the screen and avoid their
-ancestors where space allows. Lists exceeding their layout or available screen
-space receive a compact page button; it cycles without widening the configured bar.
+ancestors where space allows. Only lists too large for the available screen
+space receive a compact page button. The configured primary dimension is retained
+where it fits: width for horizontal fill, height for vertical fill.
 Escape, clicking outside, selecting a preset, changing
 filters, or hiding the owning bar closes the folder tree. **Close After Use**
 still controls whether selecting a preset also disables the owning bar.

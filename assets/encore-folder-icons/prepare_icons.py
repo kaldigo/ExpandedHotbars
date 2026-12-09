@@ -36,6 +36,7 @@ SPECS=[
  ('Mechanical','muted steel blue','Two interlocking ivory cogwheels with one short piston beside them, a readable clockwork emblem.'),
  ('Creature & Fantasy','muted emerald','A cute friendly ivory dragon head with rounded horns and small pointed ears, beside one faceted magic crystal.'),
  ('Funny','muted warm honey gold','One classic ivory comedy theatre mask with a broad laughing mouth, curved joyful eyes and two short playful laughter marks. A friendly laughing comedy emblem, clearly readable at small sizes.'),
+ ('Summons & Effects','muted luminous blue violet','A simple ivory circular summoning ring on a slight perspective tilt, with a small faceted magic crystal rising above it and three large bright four-point ivory magical sparks. A clear magical summoning and visual-effects emblem.'),
 ]
 BASE='Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: {concept} BACKGROUND: muted desaturated {palette} softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately.'
 def slug(name):return '-'.join(re.findall('[a-z0-9]+',name.lower()))

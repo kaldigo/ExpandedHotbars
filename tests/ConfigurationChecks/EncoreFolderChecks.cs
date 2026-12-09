@@ -54,6 +54,22 @@ internal static class EncoreFolderChecks {
         var userParent = new PopupBounds(new Vector2(600, 1000), new Vector2(315, 45));
         Check(EncorePopupPlacement.Place(userParent, userRow.Size, new Vector2(1920, 1080), false, false) == new Vector2(600, 955),
             "Seven-wide child did not align directly above the parent grid");
+        foreach (var direction in new[] { PluginFillDirection.TopToBottom, PluginFillDirection.BottomToTop })
+        foreach (var reverse in new[] { false, true })
+        foreach (var centre in new[] { false, true }) {
+            var child = EncorePopupPage.Create(12, 0, 1, 3, direction, reverse, centre, new Vector2(44, 48), new Vector2(800, 600));
+            var normal = PluginBarLayout.Create(12, 1, 3, direction, reverse, centre);
+            Check(child.PageCount == 1 && child.FooterHeight == 0 && child.Layout.Columns == 4 && child.Layout.Rows == 3,
+                "Vertical child must ignore configured width and grow columns before paging");
+            Check(Enumerable.Range(0, 12).All(i => child.Layout.GetPosition(i) == normal.GetPosition(i)),
+                "Vertical child fill must match the normal bar in every centre/wrap mode");
+        }
+        var wideScreen = EncorePopupPage.Create(60, 0, 1, 1, PluginFillDirection.TopToBottom, false, false, new Vector2(40), new Vector2(3200, 500));
+        Check(wideScreen.PageCount == 1 && wideScreen.Layout.Columns == 60 && wideScreen.FooterHeight == 0,
+            "Vertical growth must not apply an artificial 50-column limit when the screen has room");
+        var tallScreen = EncorePopupPage.Create(60, 0, 1, 1, PluginFillDirection.LeftToRight, false, false, new Vector2(40), new Vector2(500, 3200));
+        Check(tallScreen.PageCount == 1 && tallScreen.Layout.Rows == 60 && tallScreen.FooterHeight == 0,
+            "Horizontal growth must not apply an artificial 50-row limit when the screen has room");
         var options = new JsonSerializerOptions { IncludeFields = true };
         var old = JsonSerializer.Deserialize<EncorePresets>("{\"IncludeSubfolders\":false}", options)!;
         Check(!old.CenterFill && !old.FolderNavigation && !old.IncludeSubfolders, "New options changed legacy behaviour");
@@ -100,7 +116,11 @@ internal static class EncoreFolderChecks {
                 visited.AddRange(Enumerable.Range(current.Start, current.Count));
                 for (var slot = 0; slot < current.Count; slot++) {
                     var pos = current.Layout.GetPosition(slot) * new Vector2(44, 48);
-                    Check(current.Layout.Columns == 5, "Child did not keep configured width");
+                    if (direction is PluginFillDirection.TopToBottom or PluginFillDirection.BottomToTop) {
+                        var expectedHeight = Math.Min(5, Math.Max(1, (int)((available.Y - current.FooterHeight) / 48)));
+                        Check(current.Layout.Rows == expectedHeight, "Vertical child must keep its configured height when space permits");
+                    }
+                    else Check(current.Layout.Columns == 5, "Horizontal child did not keep configured width");
                     Check(pos.X >= 0 && pos.Y >= 0 && pos.X + 44 <= current.Size.X && pos.Y + 44 <= current.Size.Y - current.FooterHeight, "Paged entry overlaps footer");
                 }
             }

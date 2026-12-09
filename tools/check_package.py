@@ -63,7 +63,7 @@ try:
             assert hashlib.sha256(pixels).hexdigest() == entry['Sha256']
         shipped_folders = {p for p in archive.namelist() if p.startswith('images/encore-folders/') and p.endswith('.png')}
         assert shipped_folders == folder_files
-        assert {'Dances', 'Solo', 'Duo', 'Idles', 'NSFW', 'Standing', 'Scenes', 'Funny'} <= folder_names
+        assert {'Dances', 'Solo', 'Duo', 'Idles', 'NSFW', 'Standing', 'Scenes', 'Funny', 'Summons & Effects'} <= folder_names
         assert 'images/encore-folders/CREDITS.md' in archive.namelist()
     print('Package structure, manifest, icon, licenses and checksum passed.')
 finally:

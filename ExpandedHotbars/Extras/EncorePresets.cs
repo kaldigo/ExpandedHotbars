@@ -53,7 +53,7 @@ public class EncorePresets : ExtrasBase {
         }
         if (ImGui.Checkbox("Browse folders in anchored panels", ref FolderNavigation)) System.Config.Save();
         if (FolderNavigation) {
-            ImGui.TextWrapped("Shows direct presets and child folders. Click folders to open or close their contents as matching-width rows above or beside this bar. Escape or clicking outside closes the tree.");
+            ImGui.TextWrapped("Shows direct presets and child folders. Child rows keep the width; child columns keep the height and grow sideways. Pages are used only if the contents exceed screen space. Escape or clicking outside closes the tree.");
         }
         else if (ImGui.Checkbox("Include subfolders", ref IncludeSubfolders)) System.Config.Save();
         ImGui.Separator();
