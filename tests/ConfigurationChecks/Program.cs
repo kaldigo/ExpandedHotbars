@@ -51,6 +51,8 @@ static void RunChecks() {
     EncorePresetChecks.Run();
     HotbarAnchorChecks.Run();
     HotbarVisibilityChecks.Run();
+    EncoreFolderChecks.Run();
+    EncoreBrowsingChecks.Run();
 }
 
 static void Check(bool condition, string description) {

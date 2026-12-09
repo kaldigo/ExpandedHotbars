@@ -38,7 +38,8 @@ public sealed partial class HotbarController : IAsyncDisposable {
                 }
             }
 
-            overlayController.Dispose();
+            try { overlayController.Dispose(); }
+            finally { EncorePresets.Dispose(); }
         });
     }
 

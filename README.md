@@ -51,6 +51,66 @@ Encore is optional: normal hotbars and other features work without it. If an
 Encore bar is enabled without Encore, it has no usable preset buttons; disable
 the Encore Presets option to restore that bar's saved actions.
 
+### Optional centre filling and folder panels
+
+Both options are off by default, preserving existing hotbars and saved layouts.
+Enable **Fill from centre** in either **Encore Presets** or **Favourite Plugins**
+to centre the occupied part of every row or column. Entries grow in the selected
+fill direction and shift to keep the group centred on whole slots. If exact
+centering would require half slots, right-to-left favours left, left-to-right
+favours right, bottom-to-top favours up, and top-to-bottom favours down. For a
+five-wide right-to-left row: one icon occupies slot 3; two occupy slots 2-3; three
+occupy slots 2-4. Reverse wrapping still determines
+the order of rows/columns. Turning centre filling off restores normal fill order.
+
+In **Encore Presets**, enable **Browse folders in anchored panels** to replace
+the flat descendant list with immediate child folders and direct presets. The
+selected Encore folder is the root: selecting **Dances**, for example, shows
+its subfolders rather than an extra Dances button. **All folders** starts at
+Encore's root. Folder buttons follow Encore's saved folder order; presets retain
+their saved order. Favourites-only filtering retains the folders leading to
+matching presets. Folders without any enabled presets with valid custom commands
+in their subtree are hidden, including folders emptied by the favourites filter.
+If a level contains only one folder and no direct presets, it opens through that
+folder automatically. Repeated single-folder levels are skipped; mixed levels
+containing direct presets keep their folder buttons. Navigation still starts
+inside the selected root and never includes unrelated branches.
+
+Click a folder to open/close its contents; selecting a sibling closes the previous
+branch. Horizontal subfolders use the same configured width as the parent;
+vertical subfolders keep the configured height and add columns, ignoring the
+width setting just like normal vertical bars. There is no added
+background, outer padding or gap. Each level is centred on the parent bar and
+follows its position, spacing and scale, like another row or column of that bar.
+Horizontal bars prefer opening above;
+vertical bars open inward, to the right for left-mounted bars or left when anchored
+at the right. Panels flip or shift to stay inside the screen and avoid their
+ancestors where space allows. Only lists too large for the available screen
+space receive a compact page button. The configured primary dimension is retained
+where it fits: width for horizontal fill, height for vertical fill.
+Escape, clicking outside, selecting a preset, changing
+filters, or hiding the owning bar closes the folder tree. **Close After Use**
+still controls whether selecting a preset also disables the owning bar.
+
+Folder browsing does not create saved hotbars or change Encore's settings. Turning
+it off restores the existing **Include subfolders** option and its saved value.
+It can be combined with centre filling or used independently. Native clicking,
+dragging, global HUD scaling, overlapping game windows and edge placement still
+need in-game acceptance testing; automated checks cover layout geometry,
+navigation/filtering, paging and configuration compatibility.
+
+Folder images are matched by name from `images/encore-folders/`; unknown folders
+use a game-icon fallback. Repeated names share an icon. The shipped icons are
+original imagegen artwork using non-explicit symbols, with prompts and export
+provenance in `assets/encore-folder-icons/`. Preset icons continue to come from
+Encore.
+
+Encore preset and folder textures are retained in a shared, session-long cache
+after first use. Reopening a branch reuses the loaded texture instead of waiting
+for another decode/upload. Source checks can replace a changed texture while
+existing buttons retain their own safe references. Cached textures are released
+when ExpandedHotbars Plus unloads.
+
 ### Local setup
 
 Install the .NET 10 SDK and Dalamud API 15 development references. The normal

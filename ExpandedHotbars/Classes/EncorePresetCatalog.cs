@@ -9,6 +9,7 @@ namespace ExpandedHotbars.Classes;
 public sealed class EncorePresetCatalog {
     public List<EncorePreset> Presets { get; set; } = [];
     public List<EncoreFolder> Folders { get; set; } = [];
+    public List<string> FolderOrder { get; set; } = [];
     public HashSet<string> FavoritePresetIds { get; set; } = [];
 
     public static EncorePresetCatalog Parse(string json) {
@@ -52,6 +53,50 @@ public sealed class EncorePresetCatalog {
         var preset = Presets.FirstOrDefault(p => p.Id == presetId);
         return preset is { Enabled: true, Command: { } command } && canRun(preset) && dispatch(command);
     }
+
+    public IReadOnlyList<EncoreBarEntry> Children(bool favouritesOnly, string? folderId) {
+        var visited = new HashSet<string>();
+        while (true) {
+            if (folderId is not null && !visited.Add(folderId)) return [];
+            var children = DirectChildren(favouritesOnly, folderId)
+                .Where(e => e.Folder is null || !visited.Contains(e.Folder.Id)).ToArray();
+            if (children.Length != 1 || children[0].Folder is not { } single) return children;
+            folderId = single.Id;
+        }
+    }
+
+    private IReadOnlyList<EncoreBarEntry> DirectChildren(bool favouritesOnly, string? folderId) {
+        var folders = Folders.Where(f => !f.IsRoutineFolder).DistinctBy(f => f.Id).ToArray();
+        var known = folders.Select(f => f.Id).ToHashSet();
+        // Missing parents are exposed at the root instead of silently losing their contents.
+        bool AtLevel(string? parent) => folderId is null ? parent is null || !known.Contains(parent) : parent == folderId;
+        var order = (FolderOrder ?? []).Select((id, index) => (id, index)).DistinctBy(x => x.id).ToDictionary(x => x.id, x => x.index);
+        var children = folders.Where(f => f.Id != folderId && AtLevel(f.ParentFolderId))
+            .Where(f => HasTreePresets(f.Id, favouritesOnly))
+            .OrderBy(f => order.GetValueOrDefault(f.Id, int.MaxValue))
+            .Select(f => new EncoreBarEntry(null, f));
+        var presets = Select(favouritesOnly, folderId, false)
+            .Where(p => AtLevel(p.FolderId)).Select(p => new EncoreBarEntry(p, null));
+        return children.Concat(presets).ToArray();
+    }
+
+    private bool HasTreePresets(string folderId, bool favouritesOnly) {
+        var descendants = new HashSet<string> { folderId };
+        bool changed;
+        do {
+            changed = false;
+            foreach (var folder in Folders.Where(f => !f.IsRoutineFolder)) {
+                if (folder.ParentFolderId is not null && descendants.Contains(folder.ParentFolderId))
+                    changed |= descendants.Add(folder.Id);
+            }
+        } while (changed);
+        return Presets.Any(p => p.FolderId is not null && descendants.Contains(p.FolderId) && p.Enabled
+            && (!favouritesOnly || FavoritePresetIds.Contains(p.Id)) && p.Command is not null);
+    }
+}
+
+public sealed record EncoreBarEntry(EncorePreset? Preset, EncoreFolder? Folder) {
+    public string Key => Folder is { } folder ? "folder:" + folder.Id : "preset:" + Preset!.Id;
 }
 
 public sealed record EncorePreset {

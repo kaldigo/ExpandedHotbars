@@ -46,6 +46,25 @@ try:
         shipped = {name for name in archive.namelist() if name.startswith('images/plugin-overrides/') and name.endswith('.png')}
         assert len(shipped) == len(names), 'Every override must have a manifest/credit entry'
         assert 'images/plugin-overrides/CREDITS.md' in archive.namelist()
+        folder_icons = json.loads(archive.read('images/encore-folders/manifest.json'))
+        folder_names = set()
+        folder_files = set()
+        for entry in folder_icons:
+            assert entry['Name'] not in folder_names
+            folder_names.add(entry['Name'])
+            filename = entry['File']
+            assert '/' not in filename and '\\' not in filename and filename.endswith('.png')
+            path = 'images/encore-folders/' + filename
+            assert path not in folder_files
+            folder_files.add(path)
+            pixels = archive.read(path)
+            assert pixels.startswith(b'\x89PNG\r\n\x1a\n')
+            assert struct.unpack('>II', pixels[16:24]) == (256, 256)
+            assert hashlib.sha256(pixels).hexdigest() == entry['Sha256']
+        shipped_folders = {p for p in archive.namelist() if p.startswith('images/encore-folders/') and p.endswith('.png')}
+        assert shipped_folders == folder_files
+        assert {'Dances', 'Solo', 'Duo', 'Idles', 'NSFW', 'Standing', 'Scenes', 'Funny', 'Summons & Effects'} <= folder_names
+        assert 'images/encore-folders/CREDITS.md' in archive.namelist()
     print('Package structure, manifest, icon, licenses and checksum passed.')
 finally:
     feed.write_bytes(original)

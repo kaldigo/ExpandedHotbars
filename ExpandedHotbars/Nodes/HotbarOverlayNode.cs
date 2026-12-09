@@ -23,7 +23,7 @@ public sealed partial class HotbarOverlayNode : OverlayNode {
 
     protected override unsafe void OnUpdate() {
         IsVisible = Config.ShouldShowHotbar() && Config.IsEnabled && (Config.AllowInPvP || !IClientState.Get().IsPvP);
-        if (!IsVisible) return;
+        if (!IsVisible) { CloseEncorePanels(); return; }
 
         foreach (var feature in Config.ExtraFeatures) {
             if (feature is { IsValid: true, Enabled: true }) {
@@ -82,6 +82,7 @@ public sealed partial class HotbarOverlayNode : OverlayNode {
         padlockNode.AttachNode(this);
 
         OnMoveComplete = OnMoveCompleted;
+        InitializeEncoreNavigation();
     }
 
     private void RebuildLayout() {

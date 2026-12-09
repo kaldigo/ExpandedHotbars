@@ -34,7 +34,7 @@ public sealed partial class HotbarOverlayNode {
             }
         }
 
-        var layout = PluginBarLayout.Create(plugins.Count + 1, (int)Config.Size.X, (int)Config.Size.Y, feature.Direction, feature.ReverseWrap);
+        var layout = PluginBarLayout.Create(plugins.Count + 1, (int)Config.Size.X, (int)Config.Size.Y, feature.Direction, feature.ReverseWrap, feature.CenterFill);
         var step = new Vector2(44, 44) + Config.Spacing;
         Size = new Vector2(layout.Columns, layout.Rows) * step + new Vector2(16, 16);
         Origin = Size / 2;
@@ -45,8 +45,7 @@ public sealed partial class HotbarOverlayNode {
 
         for (var index = 0; index < pluginNodes.Count; index++) {
             var node = pluginNodes[index];
-            var (row, column) = layout.GetSlot(index);
-            node.Position = new Vector2(8, 8) + new Vector2(column, row) * step;
+            node.Position = new Vector2(8, 8) + layout.GetPosition(index) * step;
             node.Plugin = index == 0 ? null : plugins[index - 1];
             node.AllowClicking = Config.EnableClicking;
             node.Refresh(source);

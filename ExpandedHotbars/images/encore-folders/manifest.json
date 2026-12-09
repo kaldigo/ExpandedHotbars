@@ -1,0 +1,162 @@
+[
+  {
+    "Name": "Dances",
+    "File": "dances.png",
+    "Sha256": "9ac2a3686ce2d8543533c1221230f3f96d3396b70740823235e85900fef5252a"
+  },
+  {
+    "Name": "Solo",
+    "File": "solo.png",
+    "Sha256": "bb2f793d4a0cdc44b6540764adf1741c854dc6770b8154a3cd96790b1689c01f"
+  },
+  {
+    "Name": "Pop & K-Pop",
+    "File": "pop-k-pop.png",
+    "Sha256": "be76329a3fd601b0ff93dcf179cb0eba199782f5db44f94b6e0c170191b03ab7"
+  },
+  {
+    "Name": "Vocaloid & J-Pop",
+    "File": "vocaloid-j-pop.png",
+    "Sha256": "c7a5057db3aaaf9a443cc31ccbf371816476ded7e34f37b8ea29ef0d7a6b1c04"
+  },
+  {
+    "Name": "Games & Memes",
+    "File": "games-memes.png",
+    "Sha256": "fbe796054a166fcf418708f87e844c0ee5afe9f3d25491283312b950f4447663"
+  },
+  {
+    "Name": "Ballet",
+    "File": "ballet.png",
+    "Sha256": "420b64e246d0d159a8f72effe93ff4bd97c8ddaacd42b9308f992ad61f24148b"
+  },
+  {
+    "Name": "Pole",
+    "File": "pole.png",
+    "Sha256": "c673628b693fd77b205538f3f4ea61bc019424573d8289a7117767d998ff2ba5"
+  },
+  {
+    "Name": "Duo",
+    "File": "duo.png",
+    "Sha256": "aaf700afa555a53781394c3d4bfb52c1b4df35e7676c68ae556bb7c7367d87a7"
+  },
+  {
+    "Name": "Now I Know",
+    "File": "now-i-know.png",
+    "Sha256": "92001cf5c1723162aa0c5da4004862bc0e1b84433cbee6baa5f2b123e3be6878"
+  },
+  {
+    "Name": "Will Power",
+    "File": "will-power.png",
+    "Sha256": "6ed96ff68ed68286813acef025ae4c00020a463d8b700db0b6891649983f026b"
+  },
+  {
+    "Name": "Idles",
+    "File": "idles.png",
+    "Sha256": "4a96d83927ea420af13e87641441678c649a58808827bb504a4ae2ed10aae69b"
+  },
+  {
+    "Name": "Standing",
+    "File": "standing.png",
+    "Sha256": "f960426dc4858c2b2088c4b8699599fda932dcb23609eee6e683d80bb9ba3d0e"
+  },
+  {
+    "Name": "Ground Sitting",
+    "File": "ground-sitting.png",
+    "Sha256": "50d66f05a320805307bb327077bd701e3555ff1bc9e7ac424bbe17040abdf319"
+  },
+  {
+    "Name": "Chairs & Benches",
+    "File": "chairs-benches.png",
+    "Sha256": "2ccdea763098b8db4c28bb71268364858911177e3bb6b9a21818b8de3e407898"
+  },
+  {
+    "Name": "Leaning",
+    "File": "leaning.png",
+    "Sha256": "e67376549089de32d399e400a309c4f3d6dbc2566819e3f18238333acee371b9"
+  },
+  {
+    "Name": "Lying & Reclining",
+    "File": "lying-reclining.png",
+    "Sha256": "5dadcbf65ba3db1e9d290d8e99f6bcfa9a20d336d4ef7f8bfc7a849780f502bc"
+  },
+  {
+    "Name": "Activities & Props",
+    "File": "activities-props.png",
+    "Sha256": "4beadc0209c9f5421df65bfe4e810ac0fc2159e82ebe48202d6db5fd414daeec"
+  },
+  {
+    "Name": "Gestures & Interactions",
+    "File": "gestures-interactions.png",
+    "Sha256": "a9dd3064562a4148790dfcbd3262a2ba3d75cfbe34ee4a0a450f46e5cb28010d"
+  },
+  {
+    "Name": "Cheers & Celebrations",
+    "File": "cheers-celebrations.png",
+    "Sha256": "1f129523d63401811f64dfd51c56f0f23b06a751e1fb5413ba481e79ca154677"
+  },
+  {
+    "Name": "Gestures",
+    "File": "gestures.png",
+    "Sha256": "28593f95b4bc3e7c4350a99b7cb05c7c69041c0e20e57574731b1cc761aa5ee9"
+  },
+  {
+    "Name": "Flourishes",
+    "File": "flourishes.png",
+    "Sha256": "208420d7157df845265ca91f26e000761f0f3da1e20c2fac49e33d66f1accee2"
+  },
+  {
+    "Name": "Affection",
+    "File": "affection.png",
+    "Sha256": "65ed2c6be6ad8d14d61792b4bd831465a36a76fdeb425e764ce23e8991fa3055"
+  },
+  {
+    "Name": "Playful Interactions",
+    "File": "playful-interactions.png",
+    "Sha256": "cde5b4fd8eb95afcf190b5d5a8e79323a630da69aabf890bd681d6e05ef6a477"
+  },
+  {
+    "Name": "NSFW",
+    "File": "nsfw.png",
+    "Sha256": "03804a9c60cb3c3ff5cf3f314a5b350d543dbaa3c7b08659ba9f83ac3ea8b18e"
+  },
+  {
+    "Name": "Seated & Reclining",
+    "File": "seated-reclining.png",
+    "Sha256": "e550f14d48b82089bd734a5fd5682a05992366d266d8a819421ac8212df879f8"
+  },
+  {
+    "Name": "Props & Devices",
+    "File": "props-devices.png",
+    "Sha256": "e675c82f321bf307163389cbc5950bee8fa16f93d03afe3581b1e25c1c610412"
+  },
+  {
+    "Name": "Seated & Ground",
+    "File": "seated-ground.png",
+    "Sha256": "0af504d55f7791c5832f08266644f5f6ea094e0ae3ee2b845bd8c4cc810fe474"
+  },
+  {
+    "Name": "Scenes",
+    "File": "scenes.png",
+    "Sha256": "e5b2488a5747aa5ef4399e984f14d9bb1391be483cbebb7e1f0bbe9819b31745"
+  },
+  {
+    "Name": "Mechanical",
+    "File": "mechanical.png",
+    "Sha256": "80b20046bba599d72377cd00efde10b327e12ecf10d27c235245b3373d0af39c"
+  },
+  {
+    "Name": "Creature & Fantasy",
+    "File": "creature-fantasy.png",
+    "Sha256": "36f35e54ec701cd7b516f3af5b8d8629398bd03a8ff0798daa7d98d937728250"
+  },
+  {
+    "Name": "Funny",
+    "File": "funny.png",
+    "Sha256": "6cb41cc6b0db922b5bbe0709c744e6c5ad05819d058ebfb5190c324d627c1c9f"
+  },
+  {
+    "Name": "Summons & Effects",
+    "File": "summons-effects.png",
+    "Sha256": "3466306399d6432421f0c50cd8fbae6528f8810aa765a25c8c7aaa3bf083a009"
+  }
+]

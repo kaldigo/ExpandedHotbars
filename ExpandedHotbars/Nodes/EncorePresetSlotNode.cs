@@ -1,6 +1,5 @@
 using System;
 using System.Numerics;
-using Dalamud.Interface.Textures.TextureWraps;
 using Dalamud.Plugin.Services;
 using ExpandedHotbars.Classes;
 using FFXIVClientStructs.FFXIV.Component.GUI;
@@ -36,11 +35,7 @@ public sealed class EncorePresetSlotNode : ImGuiIconButtonNode {
         Alpha = usable ? 1 : 0.45f;
         TextTooltip = Preset.Name + "\n" + Preset.Command + (usable ? "" : "\nEnable Encore and this preset's custom command to play it.");
         try {
-            var provider = ITextureProvider.Get();
-            IDalamudTextureWrap? texture = null;
-            if (source.GetCustomIcon(Preset) is { } path) provider.GetFromFile(path).TryGetWrap(out texture, out _);
-            if (texture is null) provider.GetFromGameIcon(Preset.IconId is > 0 ? Preset.IconId.Value : 60071).TryGetWrap(out texture, out _);
-            if (texture is null) provider.GetFromGameIcon(60071).TryGetWrap(out texture, out _);
+            var texture = source.Icons.Get(source.GetCustomIcon(Preset), Preset.IconId is > 0 ? Preset.IconId.Value : 60071);
             if (texture is null || texture.Handle.Handle == currentTexture) return;
             var owned = texture.CreateWrapSharingLowLevelResource();
             LoadTexture(owned);
