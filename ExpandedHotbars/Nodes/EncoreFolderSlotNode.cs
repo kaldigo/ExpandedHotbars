@@ -1,7 +1,5 @@
 using System;
 using System.Numerics;
-using Dalamud.Interface.Textures.TextureWraps;
-using Dalamud.Plugin.Services;
 using ExpandedHotbars.Classes;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using KamiToolKit.Nodes;
@@ -29,17 +27,14 @@ public sealed class EncoreFolderSlotNode : ImGuiIconButtonNode {
         ImageNode.Position = new Vector2(2, 3);
     }
 
-    public void Refresh(bool open) {
+    public void Refresh(EncorePresetSource source, bool open) {
         IsChecked = open;
         TextTooltip = Folder.Name + (open ? "\nClick to close this folder." : "\nClick to browse this folder.");
         if (Environment.TickCount64 < nextRefresh) return;
         nextRefresh = Environment.TickCount64 + 1000;
         try {
-            IDalamudTextureWrap? texture = null;
-            var provider = ITextureProvider.Get();
-            if (EncoreFolderIcons.Find(ExpandedHotbars.PluginInterface.AssemblyLocation.DirectoryName!, Folder.Name) is { } path)
-                provider.GetFromFile(path).TryGetWrap(out texture, out _);
-            if (texture is null) provider.GetFromGameIcon(60071).TryGetWrap(out texture, out _);
+            var path = EncoreFolderIcons.Find(ExpandedHotbars.PluginInterface.AssemblyLocation.DirectoryName!, Folder.Name);
+            var texture = source.Icons.Get(path);
             if (texture is null || texture.Handle.Handle == currentTexture) return;
             LoadTexture(texture.CreateWrapSharingLowLevelResource());
             ImageNode.TextureSize = texture.Size;

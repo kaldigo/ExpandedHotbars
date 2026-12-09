@@ -1,6 +1,6 @@
 # Encore folder icons
 
-These 30 original folder pictograms were generated for this fork with OpenAI's
+These 31 original folder pictograms were generated for this fork with OpenAI's
 built-in imagegen tool. Their subjects are non-explicit everyday/fantasy symbols.
 Matching uses the folder name, so duplicate names share one image. Unknown names
 fall back to a game icon at runtime.

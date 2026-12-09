@@ -148,5 +148,10 @@
     "Name": "Creature & Fantasy",
     "File": "creature-fantasy.png",
     "Sha256": "36f35e54ec701cd7b516f3af5b8d8629398bd03a8ff0798daa7d98d937728250"
+  },
+  {
+    "Name": "Funny",
+    "File": "funny.png",
+    "Sha256": "6cb41cc6b0db922b5bbe0709c744e6c5ad05819d058ebfb5190c324d627c1c9f"
   }
 ]

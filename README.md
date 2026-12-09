@@ -69,7 +69,12 @@ selected Encore folder is the root: selecting **Dances**, for example, shows
 its subfolders rather than an extra Dances button. **All folders** starts at
 Encore's root. Folder buttons follow Encore's saved folder order; presets retain
 their saved order. Favourites-only filtering retains the folders leading to
-matching presets. Empty folders remain browsable when favourites-only is off.
+matching presets. Folders without any enabled presets with valid custom commands
+in their subtree are hidden, including folders emptied by the favourites filter.
+If a level contains only one folder and no direct presets, it opens through that
+folder automatically. Repeated single-folder levels are skipped; mixed levels
+containing direct presets keep their folder buttons. Navigation still starts
+inside the selected root and never includes unrelated branches.
 
 Click a folder to open/close its contents; selecting a sibling closes the previous
 branch. Subfolders use the same configured width as the parent, with no added
@@ -96,6 +101,12 @@ use a game-icon fallback. Repeated names share an icon. The shipped icons are
 original imagegen artwork using non-explicit symbols, with prompts and export
 provenance in `assets/encore-folder-icons/`. Preset icons continue to come from
 Encore.
+
+Encore preset and folder textures are retained in a shared, session-long cache
+after first use. Reopening a branch reuses the loaded texture instead of waiting
+for another decode/upload. Source checks can replace a changed texture while
+existing buttons retain their own safe references. Cached textures are released
+when ExpandedHotbars Plus unloads.
 
 ### Local setup
 

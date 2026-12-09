@@ -35,6 +35,7 @@ SPECS=[
  ('Scenes','muted wine red','An ivory theatre stage with two drawn-back curtains framing a single bright four-point star.'),
  ('Mechanical','muted steel blue','Two interlocking ivory cogwheels with one short piston beside them, a readable clockwork emblem.'),
  ('Creature & Fantasy','muted emerald','A cute friendly ivory dragon head with rounded horns and small pointed ears, beside one faceted magic crystal.'),
+ ('Funny','muted warm honey gold','One classic ivory comedy theatre mask with a broad laughing mouth, curved joyful eyes and two short playful laughter marks. A friendly laughing comedy emblem, clearly readable at small sizes.'),
 ]
 BASE='Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: {concept} BACKGROUND: muted desaturated {palette} softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately.'
 def slug(name):return '-'.join(re.findall('[a-z0-9]+',name.lower()))
@@ -55,7 +56,7 @@ for name,palette,concept in SPECS:
  manifest.append(dict(Name=name,File=filename,Sha256=hashlib.sha256((output/filename).read_bytes()).hexdigest()))
 (output/'manifest.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
 font=ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf',16)
-sheet=Image.new('RGB',(1050,6*196+30),'#1b1d23');draw=ImageDraw.Draw(sheet)
+sheet=Image.new('RGB',(1050,((len(manifest)+4)//5)*196+30),'#1b1d23');draw=ImageDraw.Draw(sheet)
 for i,a in enumerate(manifest):
  im=Image.open(output/a['File']).resize((144,144),Image.Resampling.LANCZOS)
  x=20+(i%5)*208;y=16+(i//5)*196;sheet.paste(im,(x,y),im)

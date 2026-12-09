@@ -5,7 +5,7 @@ using Dalamud.Plugin.Services;
 
 namespace ExpandedHotbars.Classes;
 
-public sealed class EncorePresetSource {
+public sealed class EncorePresetSource : IDisposable {
     private long nextRefresh;
     private DateTime lastWrite;
     private long lastLength = -1;
@@ -16,6 +16,7 @@ public sealed class EncorePresetSource {
     public EncorePresetSource(string configPath) => this.configPath = configPath;
 
     public EncorePresetCatalog Catalog { get; private set; } = new();
+    public EncoreIconCache Icons { get; } = new();
     public string? Error { get; private set; }
     public bool IsLoaded => ExpandedHotbars.PluginInterface.InstalledPlugins.Any(p => p.InternalName == "Encore" && p.IsLoaded);
 
@@ -56,4 +57,6 @@ public sealed class EncorePresetSource {
         }
         catch (Exception exception) when (exception is ArgumentException or NotSupportedException or IOException) { return null; }
     }
+
+    public void Dispose() => Icons.Dispose();
 }

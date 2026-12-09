@@ -208,5 +208,12 @@
     "palette": "muted emerald",
     "concept": "A cute friendly ivory dragon head with rounded horns and small pointed ears, beside one faceted magic crystal.",
     "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: A cute friendly ivory dragon head with rounded horns and small pointed ears, beside one faceted magic crystal. BACKGROUND: muted desaturated muted emerald softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
+  },
+  {
+    "name": "Funny",
+    "slug": "funny",
+    "palette": "muted warm honey gold",
+    "concept": "One classic ivory comedy theatre mask with a broad laughing mouth, curved joyful eyes and two short playful laughter marks. A friendly laughing comedy emblem, clearly readable at small sizes.",
+    "prompt": "Create one original square fantasy MMORPG emote UI icon matching vanilla FFXIV emote icons: a large centred simplified ivory pictogram with soft bevelled painted shading and a deep soft charcoal drop shadow, readable at 48 pixels. SUBJECT: One classic ivory comedy theatre mask with a broad laughing mouth, curved joyful eyes and two short playful laughter marks. A friendly laughing comedy emblem, clearly readable at small sizes. BACKGROUND: muted desaturated muted warm honey gold softly mottled gradient filling the square edge to edge. One tiny ivory sparkle upper right and a tiny unobtrusive ivory folder-tab badge lower right to signal a folder. Generous clear margin. No letters, words, numbers, logos, border, grid, photographic details or realistic anatomy. Entirely non-explicit fantasy/everyday symbolism. Single opaque square image; corners masked separately."
   }
 ]

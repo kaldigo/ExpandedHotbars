@@ -48,7 +48,7 @@ public sealed class EncoreBarContentNode : ResNode {
             else if (node is EncoreFolderSlotNode folder) {
                 folder.Folder = entries[index].Folder!;
                 folder.AllowClicking = clickable;
-                folder.Refresh(openFolder == folder.Folder.Id);
+                folder.Refresh(source, openFolder == folder.Folder.Id);
             }
         }
     }

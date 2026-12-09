@@ -73,10 +73,10 @@ internal static class EncoreFolderChecks {
             {"Id":"other","Name":"Other"},{"Id":"routine","Name":"Routine","IsRoutineFolder":true}],
            "FolderOrder":["duo","solo","dances"],"FavoritePresetIds":["p"]}
           """);
-        Check(catalog.Children(false, "dances").Select(e => e.Key).SequenceEqual(["folder:duo", "folder:solo", "preset:r"]),
+        Check(catalog.Children(false, "dances").Select(e => e.Key).SequenceEqual(["folder:solo", "preset:r"]),
             "Selected folder must expose immediate children only, using Encore order");
         Check(catalog.Children(false, "solo").Select(e => e.Key).SequenceEqual(["folder:pop", "preset:s"]), "Nested level was flattened");
-        Check(catalog.Children(true, "dances").Single().Folder?.Id == "solo", "Favourites lost matching preset ancestors");
+        Check(catalog.Children(true, "dances").Single().Preset?.Id == "p", "Favourite-only single-folder chains must open through to their contents");
         Check(catalog.Children(false, null).Where(e => e.Preset is not null).Select(e => e.Preset!.Id).SequenceEqual(["loose", "stale"]),
             "Root lost unfiled presets or exposed another folder's presets");
         var nav = new EncoreFolderNavigation();
