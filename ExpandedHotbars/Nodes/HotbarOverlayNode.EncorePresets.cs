@@ -5,7 +5,7 @@ using Dalamud.Bindings.ImGui;
 using ExpandedHotbars.Classes;
 using ExpandedHotbars.Extras;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Extensions;
+using KamiToolKit.Core.Extensions;
 
 namespace ExpandedHotbars.Nodes;
 

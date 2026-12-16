@@ -9,8 +9,8 @@ using Dalamud.Plugin;
 using Dalamud.Plugin.Services;
 using ExpandedHotbars.Classes;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Nodes;
-using KamiToolKit.Extensions;
+using KamiToolKit.UI.Nodes.Components;
+using KamiToolKit.Core.Extensions;
 
 namespace ExpandedHotbars.Nodes;
 

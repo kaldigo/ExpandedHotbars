@@ -52,7 +52,7 @@ public partial class ConfigWindow {
         ImGui.SetNextItemWidth(ImGui.AreaWidth);
         using (var dropdown = ImRaii.Combo("##ConditionSelect", selectedCondition?.Name ?? "Select a Condition", ImGuiComboFlags.HeightLarge)) {
             if (dropdown) {
-                foreach (var option in System.GetConditions().OrderBy(condition => condition.Name)) {
+                foreach (var option in System.GetConditions().OrderBy(condition => condition.Name, StringComparer.OrdinalIgnoreCase)) {
                     if (ImGui.Selectable(option.Name, selectedCondition == option)) {
                         selectedCondition = option;
                     }
@@ -72,18 +72,31 @@ public partial class ConfigWindow {
             using var conditionsChild = ImRaii.Child("ConditionOptions", ImGui.Area);
             if (conditionsChild) {
                 foreach (var (index, condition) in selectedConfig.ShowConditions.Index()) {
-                    if (ImGui.Button(condition.Invert ? $"Disallowed##{index}" : $"Allowed##{index}", new Vector2(ImGui.TotalWidth / 6.0f, ImGui.Scaled(22.0f)))) {
+                    using var id = ImRaii.PushId(index);
+
+                    if (ImGui.Button(condition.Invert ? "Disallowed" : "Allowed", new Vector2(ImGui.TotalWidth / 6.0f, ImGui.Scaled(22.0f)))) {
                         condition.Invert = !condition.Invert;
                         System.Config.Save();
                     }
 
                     ImGui.SameLine(ImGui.TotalWidth / 6.0f + ImGui.ItemSpacing.X);
                     ImGui.AlignTextToFramePadding();
-                    ImGui.Text(condition.Label);
+
+                    var availableWidth = ImGui.TotalWidth * 2.0f / 3.0f - ImGui.GetCursorPosX();
+                    var cursorStartPosition = ImGui.GetCursorScreenPos();
+                    var clipMax = cursorStartPosition + new Vector2(availableWidth, ImGui.GetTextLineHeightWithSpacing());
+
+                    using (ImRaii.PushClipRect(cursorStartPosition, clipMax)) {
+                        ImGui.Text(condition.Label);
+                    }
+
+                    if (ImGui.IsItemHovered() && ImGui.CalcTextSize(condition.Label).X > availableWidth) {
+                        ImGui.SetTooltip(condition.Label);
+                    }
 
                     ImGui.SameLine(ImGui.TotalWidth * 2.0f / 3.0f + ImGui.ItemSpacing.X);
                     using (ImRaii.Disabled(!condition.HasConfiguration)) {
-                        if (ImGui.Button($"Configure##{index}", buttonSize)) {
+                        if (ImGui.Button("Configure", buttonSize)) {
                             ImGui.OpenPopup("ConditionConfigPopup");
                             configuringCondition = condition;
                         }
@@ -95,7 +108,7 @@ public partial class ConfigWindow {
                     ImGui.SameLine(ImGui.TotalWidth * 5.0f / 6.0f + ImGui.ItemSpacing.X);
 
                     using (ImRaii.Disabled(!IKeyState.Get().DeleteKeybindPressed)) {
-                        if (ImGui.Button($"Delete##{index}", buttonSize)) {
+                        if (ImGui.Button("Delete", buttonSize)) {
                             removalOption = condition;
                         }
                     }
@@ -104,15 +117,19 @@ public partial class ConfigWindow {
                         ImGui.SetTooltip("Hold Control + Shift to enable button.");
                     }
 
+                    if (configuringCondition == condition) {
+                        DrawConditionConfigPopup();
+                    }
+
                     ImGui.ScaledDummy(0.0f);
                 }
 
                 if (removalOption is { } option) {
                     selectedConfig.ShowConditions.Remove(option);
+                    System.Config.Save();
                 }
             }
 
-            DrawConditionConfigPopup();
         }
     }
 

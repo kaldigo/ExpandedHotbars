@@ -2,8 +2,8 @@ using System;
 using System.Numerics;
 using ExpandedHotbars.Classes;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.Nodes;
-using KamiToolKit.Extensions;
+using KamiToolKit.UI.Nodes.Components;
+using KamiToolKit.Core.Extensions;
 
 namespace ExpandedHotbars.Nodes;
 
@@ -27,8 +27,8 @@ public sealed class EncoreFolderSlotNode : ImGuiIconButtonNode {
         ImageNode.Position = new Vector2(2, 3);
     }
 
-    public void Refresh(EncorePresetSource source, bool open) {
-        IsChecked = open;
+    public unsafe void Refresh(EncorePresetSource source, bool open) {
+        Component->SetChecked(open);
         TextTooltip = Folder.Name + (open ? "\nClick to close this folder." : "\nClick to browse this folder.");
         if (Environment.TickCount64 < nextRefresh) return;
         nextRefresh = Environment.TickCount64 + 1000;

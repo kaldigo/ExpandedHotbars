@@ -4,7 +4,8 @@ using System.Numerics;
 using ExpandedHotbars.Classes;
 using ExpandedHotbars.Configuration;
 using ExpandedHotbars.Extras;
-using KamiToolKit.Nodes;
+using KamiToolKit.UI.Nodes;
+using KamiToolKit.UI.Nodes.Components;
 
 namespace ExpandedHotbars.Nodes;
 

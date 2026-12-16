@@ -7,7 +7,7 @@ using Dalamud.Utility;
 using ExpandedHotbars.Configuration;
 using ExpandedHotbars.Nodes;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using KamiToolKit.UiOverlay;
+using KamiToolKit.UI.Overlays.UiOverlay;
 
 namespace ExpandedHotbars.Classes;
 
@@ -29,6 +29,9 @@ public sealed partial class HotbarController : IAsyncDisposable {
             }
         }
     }
+
+    public Task EnableAsync()
+        => overlayController.EnableAsync();
 
     public async ValueTask DisposeAsync() {
         await IFramework.Get().Run(() => {
