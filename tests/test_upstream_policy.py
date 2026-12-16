@@ -18,6 +18,7 @@ def module(name):
     return loaded
 
 
+prepare_tool = module('prepare_upstream')
 policy_tool = module('upstream_policy')
 merge_tool = module('merge_routine_upstream')
 
@@ -77,6 +78,34 @@ class UpstreamPolicyTests(unittest.TestCase):
         self.git('switch', '--detach', self.base)
         self.git('merge', '--no-edit', self.upstream)
         return policy_tool.classify(self.base, self.upstream, 'HEAD')
+
+    def test_prepare_current_skips_branch_creation(self):
+        state, _ = prepare_tool.prepare(self.base, self.shared, 'codex/upstream-sync')
+        self.assertEqual(state, 'current')
+        self.assertFalse(self.git('branch', '--list', 'codex/upstream-sync'))
+
+    def test_prepare_conflict_preserves_fork_and_reports_file(self):
+        self.git('switch', '--detach', self.shared)
+        self.write('README.md', 'incompatible replacement\n')
+        self.git('commit', '-am', 'Conflicting upstream edit')
+        state, message = prepare_tool.prepare(self.base, self.git('rev-parse', 'HEAD'), 'codex/upstream-sync')
+        self.assertEqual(state, 'blocked')
+        self.assertIn('README.md', message)
+        self.assertEqual(self.git('rev-parse', 'HEAD'), self.base)
+        self.assertFalse(self.git('status', '--porcelain'))
+
+    def test_prepare_workflow_change_requires_maintainer(self):
+        self.propose('.github/workflows/build.yml', 'name: Changed\n')
+        state, message = prepare_tool.prepare(self.base, self.upstream, 'codex/upstream-sync')
+        self.assertEqual(state, 'blocked')
+        self.assertIn('.github/workflows/build.yml', message)
+
+    def test_prepare_reuses_previous_review_branch_for_routine_update(self):
+        self.propose('docs/usage.md', 'new documentation\n')
+        self.git('update-ref', 'refs/remotes/origin/codex/upstream-sync', self.shared)
+        state, _ = prepare_tool.prepare(self.base, self.upstream, 'codex/upstream-sync')
+        self.assertEqual(state, 'ready')
+        self.assertTrue(policy_tool.classify(self.base, self.upstream, 'HEAD')['routine'])
 
     def test_routine_condition_and_documentation(self):
         for path in ['ExpandedHotbars/Conditions/Example.cs', 'docs/usage.md']:

@@ -165,7 +165,9 @@ Classification includes both the incoming upstream diff and the complete propose
 merge. Extra edits on the update branch cannot qualify as routine. The policy and
 merge tools are copied from the trusted default branch before merging upstream.
 Each PR explains the classification and links to the validation run. Conflicts
-produce a separate review PR; build/test failures leave the proposal unmerged.
+and proposals changing workflow files stop before any push. The failed run
+summary lists the affected files and both commits for manual review. Build or
+test failures are reported on the proposal PR and leave it unmerged.
 
 The workflow advances the default branch only to the exact tested merge commit,
 using a regular fast-forward push. It checks both branch tips and the bot-created
