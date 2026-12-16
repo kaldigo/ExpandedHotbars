@@ -1,9 +1,18 @@
 using System.Text.Json;
 using ExpandedHotbars.Classes;
+using ExpandedHotbars.Conditions;
 using ExpandedHotbars.Configuration;
 
 internal static class HotbarVisibilityChecks {
     public static void Run() {
+        var pvp = new DutyTypeCondition { ContentType = 6 };
+        Check(pvp.Matches(true, null) && pvp.Matches(true, 0) && pvp.Matches(true, 2),
+            "PvP matches the client state even without a matching duty record");
+        Check(pvp.Matches(false, 6) && !pvp.Matches(false, 2) && !pvp.Matches(false, null),
+            "Outside client PvP, only a PvP duty record matches");
+        var dungeon = new DutyTypeCondition { ContentType = 2 };
+        Check(!dungeon.Matches(true, null) && !dungeon.Matches(true, 6) && dungeon.Matches(false, 2),
+            "Other duty types still require their matching duty record");
         var dance = new HotbarConfig { HotbarName = "Dance Menu", IsEnabled = false, CloseAfterUse = true };
         var plugins = new HotbarConfig { HotbarName = "Plugins", IsEnabled = true };
         var duplicate = new HotbarConfig { HotbarName = "Dance Menu", IsEnabled = true };

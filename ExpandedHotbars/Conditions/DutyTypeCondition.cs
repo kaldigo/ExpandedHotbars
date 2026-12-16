@@ -18,11 +18,18 @@ public class DutyTypeCondition : ConditionBase {
 
     public uint ContentType;
 
-    protected override unsafe bool EvaluateCondition()
-        => IDataManager.Get()
-               .GetExcelSheet<ContentFinderCondition>()
-               .GetRow(GameMain.Instance()->CurrentContentFinderConditionId)
-               .ContentType.RowId == ContentType;
+    private const uint PvPContentType = 6;
+
+    // PvP areas such as the Wolves' Den need not have a matching duty record.
+    public bool Matches(bool isPvP, uint? dutyType)
+        => (ContentType == PvPContentType && isPvP) || dutyType == ContentType;
+
+    protected override unsafe bool EvaluateCondition() {
+        var dutyId = GameMain.Instance()->CurrentContentFinderConditionId;
+        var sheet = IDataManager.Get().GetExcelSheet<ContentFinderCondition>();
+        return Matches(IClientState.Get().IsPvP,
+            sheet.TryGetRow(dutyId, out var duty) ? duty.ContentType.RowId : null);
+    }
 
     public override bool HasConfiguration
         => true;
