@@ -348,3 +348,7 @@ The Kaldigo icon family includes the AutoRetainer fork bell, Questionable's bran
 route arrows and a distinct Steward inventory/checkmark emblem. Hotbar overrides
 still resolve by internal plugin name; AutoRetainer and Questionable retain their
 shared identities and use the Kaldigo artwork in this set.
+
+### HUD Manager sharing integration
+
+The development source includes a versioned sharing bridge for the Kaldigo HUD Manager fork. HUD Manager can include all expanded bar configurations in a shared export and import adjusted copies. Extra bars use overlay pixel coordinates, so their geometry conversion does not apply vanilla global UI scaling twice. Imports validate dimensions, bounded slot totals, supported conditions/extras and finite scales before creating native nodes. They create new GUIDs and unique names, preserve existing bars, save synchronously and start the new bars disabled for keybind/condition review. No hotbar action is invoked by importing. This source change requires a new build of both plugins; native UI acceptance testing remains pending.

@@ -24,6 +24,21 @@ static void RunChecks() {
         Check(typeof(HotbarConfig).Assembly.GetName().Version?.ToString() == expectedVersion, "DLL assembly version matches the planned update version");
     }
     var options = new JsonSerializerOptions { IncludeFields = true };
+    var sharedBar = new HotbarConfig { HotbarName = "Shared", Position = new Vector2(1280, 720), Scale = 1.2f };
+    var sharingText = JsonSerializer.Serialize(new[] { sharedBar }, options);
+    var parsedSharing = ExpandedHotbars.Classes.SharingBridge.ParsePayload(sharingText).Single();
+    Check(parsedSharing.Position == sharedBar.Position && parsedSharing.Scale == sharedBar.Scale && parsedSharing.Guid == sharedBar.Guid,
+        "Sharing payload preserves existing bar identity and geometry before append-only import assigns a new ID");
+    foreach (var invalidSharing in new[] {
+        "[{\"HotbarName\":\"Bad\",\"Scale\":0}]",
+        "[{\"HotbarName\":\"Bad\",\"Size\":{\"X\":500,\"Y\":1}}]",
+        "[{\"HotbarName\":\"Bad\",\"Size\":{\"X\":1.5,\"Y\":1}}]",
+        "[{\"HotbarName\":\"Bad\",\"ShowConditions\":null}]",
+    }) {
+        try { ExpandedHotbars.Classes.SharingBridge.ParsePayload(invalidSharing); throw new Exception("Invalid sharing payload accepted"); }
+        catch (InvalidDataException) { }
+    }
+    Check(true, "Sharing rejects invalid scale, oversized/fractional grids and missing conditions before creating native nodes");
     var legacy = JsonSerializer.Deserialize<HotbarConfig>("{\"HotbarName\":\"Legacy\",\"IsEnabled\":true}", options)!;
     Check(!legacy.CloseAfterUse && !legacy.TryCloseAfterUse() && legacy.IsEnabled, "Legacy settings keep the bar open");
     Check(!legacy.AllowInPvP && !new HotbarConfig().AllowInPvP, "Legacy and new bars keep PvP hidden by default");

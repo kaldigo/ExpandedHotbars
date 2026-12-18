@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
+using System.IO;
+using System.Text.Json;
 using Dalamud.Plugin.Services;
 using ExpandedHotbars.Utilities;
 
@@ -19,6 +21,18 @@ public class SystemConfiguration {
 
     private readonly SemaphoreSlim saveLock = new(1, 1);
     private bool pendingSave;
+
+    /// <summary>Sharing imports must know that persistence succeeded before reporting success.</summary>
+    public void SaveSharingImport() {
+        saveLock.Wait();
+        try {
+            var path = FileHelpers.GetFileInfo("Configs", "system.config.json").FullName;
+            var temp = path + ".sharing.tmp";
+            File.WriteAllText(temp, JsonSerializer.Serialize(this, new JsonSerializerOptions { IncludeFields = true, WriteIndented = true }));
+            File.Move(temp, path, true);
+        }
+        finally { saveLock.Release(); }
+    }
 
     public void Save() {
         IPluginLog.Get().Verbose("Queuing Save for system.config.json");

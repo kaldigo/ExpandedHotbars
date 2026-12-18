@@ -19,6 +19,7 @@ using KamiToolKit;
 namespace ExpandedHotbars;
 
 public sealed class ExpandedHotbars : IAsyncDalamudPlugin {
+    private SharingBridge? sharingBridge;
     [PluginService] internal static IDalamudPluginInterface PluginInterface { get; set; } = null!;
 
     public async Task LoadAsync(CancellationToken cancellationToken) {
@@ -71,9 +72,11 @@ public sealed class ExpandedHotbars : IAsyncDalamudPlugin {
         PluginInterface.UiBuilder.Draw += System.WindowSystem.Draw;
         PluginInterface.UiBuilder.OpenMainUi += System.ConfigWindow.Toggle;
         PluginInterface.UiBuilder.OpenConfigUi += System.ConfigWindow.Toggle;
+        sharingBridge = new SharingBridge(PluginInterface);
     }
 
     public async ValueTask DisposeAsync() {
+        sharingBridge?.Dispose();
         PluginInterface.UiBuilder.OpenConfigUi -= System.ConfigWindow.Toggle;
         PluginInterface.UiBuilder.OpenMainUi -= System.ConfigWindow.Toggle;
         PluginInterface.UiBuilder.Draw -= System.WindowSystem.Draw;
