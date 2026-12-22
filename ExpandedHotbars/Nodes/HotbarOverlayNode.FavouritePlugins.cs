@@ -7,7 +7,7 @@ using ExpandedHotbars.Extras;
 namespace ExpandedHotbars.Nodes;
 
 public sealed partial class HotbarOverlayNode {
-    private readonly List<FavouritePluginSlotNode> pluginNodes = [];
+    private List<FavouritePluginSlotNode> pluginNodes => favouriteSlots.Active;
     private bool showingPlugins;
     private string[] pluginNames = [];
 
@@ -16,21 +16,24 @@ public sealed partial class HotbarOverlayNode {
         var plugins = source.GetPlugins();
         var names = plugins.Select(plugin => plugin.InternalName).ToArray();
         if (!showingPlugins || !pluginNames.SequenceEqual(names)) {
-            foreach (var node in hotbarNodes) node.Dispose();
-            hotbarNodes.Clear();
+            manualSlots.HideAll();
             ClearPluginNodes();
             pluginNames = names;
             showingPlugins = true;
             // Dalamud always occupies the first position in the selected fill direction.
             for (var index = 0; index <= plugins.Count; index++) {
-                var node = new FavouritePluginSlotNode {
-                    NodeId = (uint)index + 2,
-                    Plugin = index == 0 ? null : plugins[index - 1],
-                    Size = new Vector2(44, 44),
-                    OnInvoked = OnActionInvoked,
-                };
-                node.AttachNode(this);
-                pluginNodes.Add(node);
+                var plugin = index == 0 ? null : plugins[index - 1];
+                var node = favouriteSlots.Activate(plugin?.InternalName ?? string.Empty, () => {
+                    var slot = new FavouritePluginSlotNode {
+                        NodeId = nextFavouriteId++,
+                        Plugin = plugin,
+                        Size = new Vector2(44, 44),
+                        OnInvoked = OnActionInvoked,
+                    };
+                    slot.AttachNode(this);
+                    return slot;
+                });
+                node.IsVisible = true;
             }
         }
 
@@ -53,8 +56,7 @@ public sealed partial class HotbarOverlayNode {
     }
 
     private void ClearPluginNodes() {
-        foreach (var node in pluginNodes) node.Dispose();
-        pluginNodes.Clear();
+        favouriteSlots.HideAll();
         pluginNames = [];
         showingPlugins = false;
     }

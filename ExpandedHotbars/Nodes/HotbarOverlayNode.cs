@@ -25,6 +25,7 @@ public sealed partial class HotbarOverlayNode : OverlayNode {
     public override OverlayLayer OverlayLayer => OverlayLayer.BehindUserInterface;
 
     protected override unsafe void OnUpdate() {
+        if (retiring) { IsVisible = false; return; }
         IsVisible = Config.ShouldShowHotbar() &&
                     Config.IsEnabled &&
                     (Config.AllowInPvP || !IClientState.Get().IsPvP) &&
@@ -94,10 +95,7 @@ public sealed partial class HotbarOverlayNode : OverlayNode {
     }
 
     private void RebuildLayout() {
-        foreach (var node in hotbarNodes) {
-            node.Dispose();
-        }
-        hotbarNodes.Clear();
+        manualSlots.HideAll();
 
         foreach (var row in Enumerable.Range(0, (int) Config.Size.Y)) {
             foreach (var column in Enumerable.Range(0, (int) Config.Size.X)) {
@@ -111,18 +109,10 @@ public sealed partial class HotbarOverlayNode : OverlayNode {
     }
 
     private void CreateAndAttachHotbarNode(int column, int row) {
-        var newHotbarNode = new HotbarSlotNode {
-            NodeId = (uint) (column + row * Config.Size.X) + 2,
-            Position = HotbarAnchor.SlotPosition(Config, row, column),
-            Size = new Vector2(44.0f, 44.0f),
-            IsClickable = Config.EnableClicking,
-            OnActionInvoked = OnActionInvoked,
-        };
-
-        hotbarNodes.Add(newHotbarNode);
-
-        newHotbarNode.OnPayloadAccepted += (_, _) => OnPayloadAccepted(newHotbarNode, row, column);
-        newHotbarNode.OnDiscard += _ => OnPayloadDiscard(row, column);
+        var newHotbarNode = manualSlots.Activate((row, column), () => CreateManualSlot(row, column));
+        newHotbarNode.Position = HotbarAnchor.SlotPosition(Config, row, column);
+        newHotbarNode.IsClickable = Config.EnableClicking;
+        newHotbarNode.IsVisible = true;
 
         if (Config.Actions.TryGetValue((row, column), out var actionInfo)) {
             var payload = new DragDropPayload {
@@ -151,15 +141,12 @@ public sealed partial class HotbarOverlayNode : OverlayNode {
         if (Config.Keybinds.TryGetValue((row, column), out var keybindInfo)) {
             newHotbarNode.KeyBind = keybindInfo;
         }
-
-        newHotbarNode.AttachNode(this);
-        newHotbarNode.Update();
     }
 
     private void RecalcLayout() {
         foreach (var row in Enumerable.Range(0, (int) Config.Size.Y)) {
             foreach (var column in Enumerable.Range(0, (int) Config.Size.X)) {
-                var node = hotbarNodes[(int) (column + row * Config.Size.X)];
+                var node = hotbarNodes[column + row * (int)Config.Size.X];
 
                 node.Position = HotbarAnchor.SlotPosition(Config, row, column);
 
@@ -202,16 +189,12 @@ public sealed partial class HotbarOverlayNode : OverlayNode {
 
     private void OnPayloadDiscard(int row, int column) {
         Config.Actions.Remove((row, column));
-        Update();
-
         System.Config.Save();
     }
 
     private void OnMoveCompleted(NodeBase _) {
         Config.Position = GetAnchorPosition();
         Config.HasCustomPosition = true;
-        Update();
-
         System.Config.Save();
     }
 
@@ -230,6 +213,6 @@ public sealed partial class HotbarOverlayNode : OverlayNode {
         }
     }
 
-    private readonly List<HotbarNode> hotbarNodes = [];
+    private List<HotbarNode> hotbarNodes => manualSlots.Active;
     private readonly PadlockButtonNode padlockNode;
 }

@@ -7,6 +7,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../ExpandedHotbars/Classes/EncoreNodePool.cs" Link="EncoreNodePool.cs" />
+    <Compile Include="../../ExpandedHotbars/Classes/RetainedSlots.cs" Link="RetainedSlots.cs" />
     <Reference Include="ExpandedHotbarsPlus">
       <HintPath>../../ExpandedHotbars/bin/Release/ExpandedHotbarsPlus.dll</HintPath>
     </Reference>

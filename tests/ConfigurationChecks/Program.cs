@@ -68,6 +68,7 @@ static void RunChecks() {
     HotbarVisibilityChecks.Run();
     EncoreFolderChecks.Run();
     EncoreBrowsingChecks.Run();
+    SlotLifetimeChecks.Run();
 }
 
 static void Check(bool condition, string description) {

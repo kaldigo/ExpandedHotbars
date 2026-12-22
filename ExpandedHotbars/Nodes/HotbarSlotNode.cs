@@ -14,7 +14,7 @@ public sealed class HotbarSlotNode : HotbarNode {
         // private action handler directly. Preserve both native execution paths.
         var executeSlot = OnClicked;
         OnClicked = node => {
-            if (IsEmpty || executeSlot is null) return;
+            if (!IsVisible || !IsClickable || IsEmpty || executeSlot is null) return;
 
             executeSlot(node);
             OnActionInvoked?.Invoke();
@@ -22,7 +22,7 @@ public sealed class HotbarSlotNode : HotbarNode {
     }
 
     protected override void OnKeybindPressed() {
-        if (IsEmpty) return;
+        if (!IsVisible || IsEmpty) return;
 
         base.OnKeybindPressed();
         OnActionInvoked?.Invoke();

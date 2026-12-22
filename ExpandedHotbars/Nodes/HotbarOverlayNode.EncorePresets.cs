@@ -26,11 +26,13 @@ public sealed partial class HotbarOverlayNode {
         if (encoreFilter != filter) CloseEncorePanels();
         encoreFilter = filter;
         if (!showingEncore) {
-            foreach (var node in hotbarNodes) node.Dispose();
-            hotbarNodes.Clear();
+            manualSlots.HideAll();
             ClearPluginNodes();
-            encoreContent = new EncoreBarContentNode { NodeId = 10000 };
-            encoreContent.AttachNode(this);
+            if (encoreContent is null) {
+                encoreContent = new EncoreBarContentNode { NodeId = 10000 };
+                encoreContent.AttachNode(this);
+            }
+            encoreContent.IsVisible = true;
             showingEncore = true;
         }
         var entries = feature.FolderNavigation ? source.Catalog.Children(feature.FavouritesOnly, feature.FolderId)
@@ -113,9 +115,10 @@ public sealed partial class HotbarOverlayNode {
 
     private void ClearEncoreNodes() {
         CloseEncorePanels();
-        encorePanels.Clear(panel => panel.Dispose());
-        encoreContent?.Dispose();
-        encoreContent = null;
+        if (encoreContent is not null) {
+            encoreContent.DisableClicks();
+            encoreContent.IsVisible = false;
+        }
         encoreFilter = null;
         showingEncore = false;
     }

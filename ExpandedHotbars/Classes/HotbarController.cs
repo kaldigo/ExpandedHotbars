@@ -41,6 +41,8 @@ public sealed partial class HotbarController : IAsyncDisposable {
                 }
             }
 
+            IFramework.Get().Update -= ProcessRemovals;
+            pendingRemovals.Clear();
             try { overlayController.Dispose(); }
             finally { EncorePresets.Dispose(); }
         });
@@ -71,7 +73,9 @@ public sealed partial class HotbarController : IAsyncDisposable {
     public void RemoveHotbar(HotbarConfig hotbarConfig) {
         ThreadSafety.AssertMainThread();
 
-        overlayController.RemoveNode(hotbarNodes[hotbarConfig]);
-        hotbarNodes.Remove(hotbarConfig);
+        if (!hotbarNodes.Remove(hotbarConfig, out var node)) return;
+        node.Retire();
+        if (pendingRemovals.Count == 0) IFramework.Get().Update += ProcessRemovals;
+        pendingRemovals.Add(node);
     }
 }
