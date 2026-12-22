@@ -6,6 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../ExpandedHotbars/Classes/EncoreNodePool.cs" Link="EncoreNodePool.cs" />
     <Reference Include="ExpandedHotbarsPlus">
       <HintPath>../../ExpandedHotbars/bin/Release/ExpandedHotbarsPlus.dll</HintPath>
     </Reference>

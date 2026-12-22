@@ -10,7 +10,7 @@ using KamiToolKit.UI.Nodes.Components;
 namespace ExpandedHotbars.Nodes;
 
 public sealed class EncoreFolderPanelNode : ResNode {
-    public string FolderId { get; }
+    public string FolderId { get; private set; }
     public EncoreBarContentNode Content { get; } = new();
     private readonly TextButtonNode next;
     private readonly Action pageChanged;
@@ -25,6 +25,18 @@ public sealed class EncoreFolderPanelNode : ResNode {
         emptyLabel.AttachNode(this);
         next = new TextButtonNode { String = ">", Size = new Vector2(44, 28) };
         next.AttachNode(this);
+    }
+
+    internal void HidePanel() {
+        IsVisible = false;
+        next.OnClick = null;
+        Content.DisableClicks();
+    }
+
+    internal void ShowFolder(string id) {
+        if (!IsVisible || FolderId != id) page = 0;
+        FolderId = id;
+        IsVisible = true;
     }
 
     public void Populate(EncorePresets feature, HotbarConfig config, EncorePresetSource source, Vector2 available,

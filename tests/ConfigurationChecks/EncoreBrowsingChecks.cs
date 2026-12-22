@@ -2,6 +2,7 @@ using ExpandedHotbars.Classes;
 
 internal static class EncoreBrowsingChecks {
     public static void Run() {
+        CheckPopupLifetime();
         var catalog = EncorePresetCatalog.Parse("""
           {"Presets":[
             {"Id":"disabled","FolderId":"disabled","ChatCommand":"disabled","Enabled":false},
@@ -56,6 +57,28 @@ internal static class EncoreBrowsingChecks {
         Check(last.Owner.References == 0 && cache.Find("last") is null, "Plugin unload must release cached resources exactly once");
         var late = new SharedResource();cache.Store("late", late);Check(late.Owner.References == 0, "Late resources must not survive unload");
         Console.WriteLine("PASS: Empty folder pruning, single-folder chain collapse, filtered navigation, cycles and retained icon lifetime across reopening/replacement/unload");
+    }
+
+    private static void CheckPopupLifetime() {
+        var hidden = new List<object>();
+        var disposed = new HashSet<object>();
+        var pool = new EncoreNodePool<object>(hidden.Add);
+        var parent = pool.Acquire(0, () => new object());
+        var child = pool.Acquire(1, () => new object());
+        pool.HideFrom(1);
+        Check(hidden.SequenceEqual(new[] { child }), "Closing a child must preserve its parent");
+        pool.HideFrom(0);
+        pool.HideFrom(0);
+        Check(hidden.SequenceEqual(new[] { child, parent }), "Repeated hidden updates must be harmless");
+        for (var i = 0; i < 100; i++) {
+            Check(pool.Acquire(0, () => new object()) == parent, "Reopening must reuse the parent");
+            Check(pool.Acquire(1, () => new object()) == child, "Reopening must reuse the child");
+            pool.HideFrom(0);
+        }
+        void Release(object node) => Check(disposed.Add(node), "Double disposal");
+        pool.Clear(Release);
+        pool.Clear(Release);
+        Check(disposed.SetEquals(new[] { parent, child }), "Release all retained nodes only at teardown");
     }
 
     private sealed class Owner { public int References = 1; }

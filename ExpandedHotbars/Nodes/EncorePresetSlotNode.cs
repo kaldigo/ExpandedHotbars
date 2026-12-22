@@ -14,6 +14,7 @@ public sealed class EncorePresetSlotNode : ImGuiIconButtonNode {
     public bool AllowClicking { get; set; }
     private ulong currentTexture;
     private long nextRefresh;
+    private string? displayedId;
 
     public unsafe EncorePresetSlotNode() {
         ShowBackground = false;
@@ -29,6 +30,11 @@ public sealed class EncorePresetSlotNode : ImGuiIconButtonNode {
     }
 
     public void Refresh(EncorePresetSource source) {
+        if (displayedId != Preset.Id) {
+            displayedId = Preset.Id;
+            nextRefresh = 0;
+            ImageNode.IsVisible = false;
+        }
         if (Environment.TickCount64 < nextRefresh) return;
         nextRefresh = Environment.TickCount64 + 1000;
         var usable = source.CanRun(Preset);
@@ -36,7 +42,9 @@ public sealed class EncorePresetSlotNode : ImGuiIconButtonNode {
         TextTooltip = Preset.Name + "\n" + Preset.Command + (usable ? "" : "\nEnable Encore and this preset's custom command to play it.");
         try {
             var texture = source.Icons.Get(source.GetCustomIcon(Preset), Preset.IconId is > 0 ? Preset.IconId.Value : 60071);
-            if (texture is null || texture.Handle.Handle == currentTexture) return;
+            if (texture is null) return;
+            ImageNode.IsVisible = true;
+            if (texture.Handle.Handle == currentTexture) return;
             var owned = texture.CreateWrapSharingLowLevelResource();
             LoadTexture(owned);
             ImageNode.TextureSize = texture.Size;

@@ -11,28 +11,57 @@ namespace ExpandedHotbars.Nodes;
 /// <summary>The same native preset/folder buttons in a bar and in its child panels.</summary>
 public sealed class EncoreBarContentNode : ResNode {
     private readonly List<NodeBase> slots = [];
+    private readonly EncoreNodePool<EncorePresetSlotNode> presets = new(node => {
+        node.AllowClicking = false;
+        node.IsVisible = false;
+    });
+    private readonly EncoreNodePool<EncoreFolderSlotNode> folders = new(node => {
+        node.AllowClicking = false;
+        node.IsVisible = false;
+    });
+    private uint nextId = 2;
+
+    internal void DisableClicks() {
+        foreach (var node in slots) {
+            if (node is EncorePresetSlotNode preset) preset.AllowClicking = false;
+            if (node is EncoreFolderSlotNode folder) folder.AllowClicking = false;
+        }
+    }
+
+    private T AttachSlot<T>(T node) where T : NodeBase {
+        node.NodeId = nextId++;
+        node.AttachNode(this);
+        return node;
+    }
+
     private string[] keys = [];
 
     public void Populate(IReadOnlyList<EncoreBarEntry> entries, PluginBarLayout layout, Vector2 spacing,
         bool clickable, EncorePresetSource source, Action onPreset, Action<string> onFolder, string? openFolder, bool includePadding = true) {
         var next = entries.Select(e => e.Key).ToArray();
         if (!keys.SequenceEqual(next)) {
-            foreach (var slot in slots) slot.Dispose();
+            var folderCount = 0;
+            var presetCount = 0;
             slots.Clear();
             keys = next;
             for (var index = 0; index < entries.Count; index++) {
                 var entry = entries[index];
                 NodeBase node;
                 if (entry.Folder is { } folder) {
-                    var button = new EncoreFolderSlotNode { Folder = folder, Size = new Vector2(44) };
-                    button.OnFolderClick = () => onFolder(button.Folder.Id);
-                    node = button;
+                    node = folders.Acquire(folderCount++, () => {
+                        var button = new EncoreFolderSlotNode { Folder = folder, Size = new Vector2(44) };
+                        button.OnFolderClick = () => onFolder(button.Folder.Id);
+                        return AttachSlot(button);
+                    });
                 }
-                else node = new EncorePresetSlotNode { Preset = entry.Preset!, Size = new Vector2(44), OnInvoked = onPreset };
-                node.NodeId = (uint)index + 2;
-                node.AttachNode(this);
+                else node = presets.Acquire(presetCount++, () => AttachSlot(new EncorePresetSlotNode {
+                    Preset = entry.Preset!, Size = new Vector2(44), OnInvoked = onPreset
+                }));
+                node.IsVisible = true;
                 slots.Add(node);
             }
+            folders.HideFrom(folderCount);
+            presets.HideFrom(presetCount);
         }
         var step = new Vector2(44) + spacing;
         var inset = includePadding ? new Vector2(8) : Vector2.Zero;

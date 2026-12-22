@@ -12,6 +12,7 @@ public sealed class EncoreFolderSlotNode : ImGuiIconButtonNode {
     public Action? OnFolderClick { get; set; }
     public bool AllowClicking { get; set; }
     private long nextRefresh;
+    private string? displayedId;
     private ulong currentTexture;
 
     public unsafe EncoreFolderSlotNode() {
@@ -30,12 +31,19 @@ public sealed class EncoreFolderSlotNode : ImGuiIconButtonNode {
     public unsafe void Refresh(EncorePresetSource source, bool open) {
         Component->SetChecked(open);
         TextTooltip = Folder.Name + (open ? "\nClick to close this folder." : "\nClick to browse this folder.");
+        if (displayedId != Folder.Id) {
+            displayedId = Folder.Id;
+            nextRefresh = 0;
+            ImageNode.IsVisible = false;
+        }
         if (Environment.TickCount64 < nextRefresh) return;
         nextRefresh = Environment.TickCount64 + 1000;
         try {
             var path = EncoreFolderIcons.Find(ExpandedHotbars.PluginInterface.AssemblyLocation.DirectoryName!, Folder.Name);
             var texture = source.Icons.Get(path);
-            if (texture is null || texture.Handle.Handle == currentTexture) return;
+            if (texture is null) return;
+            ImageNode.IsVisible = true;
+            if (texture.Handle.Handle == currentTexture) return;
             LoadTexture(texture.CreateWrapSharingLowLevelResource());
             ImageNode.TextureSize = texture.Size;
             currentTexture = texture.Handle.Handle;

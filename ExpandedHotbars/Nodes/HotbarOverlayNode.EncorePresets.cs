@@ -12,7 +12,7 @@ namespace ExpandedHotbars.Nodes;
 public sealed partial class HotbarOverlayNode {
     private EncoreBarContentNode? encoreContent;
     private readonly EncoreFolderNavigation encoreNavigation = new();
-    private readonly List<EncoreFolderPanelNode> encorePanels = [];
+    private readonly EncoreNodePool<EncoreFolderPanelNode> encorePanels = new(panel => panel.HidePanel());
     private readonly List<PopupBounds> encoreScreenBounds = [];
     private bool showingEncore;
     private (bool Tree, string? Folder, bool Favourites, bool Descendants)? encoreFilter;
@@ -67,14 +67,13 @@ public sealed partial class HotbarOverlayNode {
         for (var depth = 0; depth < encoreNavigation.Path.Count; depth++) {
             var id = encoreNavigation.Path[depth];
             if (content.FolderBounds(id) is null) { encoreNavigation.Truncate(depth); break; }
-            if (depth < encorePanels.Count && encorePanels[depth].FolderId != id) TrimEncorePanels(depth);
             var level = depth;
-            if (depth == encorePanels.Count) {
+            var current = encorePanels.Acquire(depth, () => {
                 var panel = new EncoreFolderPanelNode(id, () => encoreNavigation.Truncate(level + 1)) { NodeId = (uint)(20000 + depth) };
                 panel.AttachNode(this);
-                encorePanels.Add(panel);
-            }
-            var current = encorePanels[depth];
+                return panel;
+            });
+            current.ShowFolder(id);
             var next = depth + 1 < encoreNavigation.Path.Count ? encoreNavigation.Path[depth + 1] : null;
             current.Populate(feature, Config, source, screen / scale, OnEncorePresetInvoked,
                 folder => encoreNavigation.Toggle(level + 1, folder), next);
@@ -85,7 +84,7 @@ public sealed partial class HotbarOverlayNode {
             ancestors.Add(parent);
             content = current.Content;
         }
-        TrimEncorePanels(encoreNavigation.Path.Count);
+        encorePanels.HideFrom(encoreNavigation.Path.Count);
     }
 
     private void OnEncorePresetInvoked() {
@@ -106,21 +105,15 @@ public sealed partial class HotbarOverlayNode {
         encoreNavigation.Close();
     }
 
-    private void TrimEncorePanels(int count) {
-        for (var index = encorePanels.Count - 1; index >= count; index--) {
-            encorePanels[index].Dispose();
-            encorePanels.RemoveAt(index);
-        }
-    }
-
     private void CloseEncorePanels() {
         encoreNavigation.Close();
-        TrimEncorePanels(0);
+        encorePanels.HideFrom(0);
         encoreScreenBounds.Clear();
     }
 
     private void ClearEncoreNodes() {
         CloseEncorePanels();
+        encorePanels.Clear(panel => panel.Dispose());
         encoreContent?.Dispose();
         encoreContent = null;
         encoreFilter = null;
